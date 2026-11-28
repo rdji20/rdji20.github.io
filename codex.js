@@ -26,7 +26,7 @@
   var TRIES = [
     { label: "Repeated syllable sounds", words: ["DOODLEBUG", "PITTER-PATTER", "MEMENTO", "LABUBU"] },
     { label: "Nolan associations", words: ["DOODLEBUG", "MEMENTO", "PITCHER'S MOUND", "FILM NERD"] },
-    { label: "Names with repeated sounds", words: ["PITTER-PATTER", "MEMENTO", "LABUBU", "BURGER KING WHOPPER"] }
+    { label: "Repeated sounds or letters", words: ["PITTER-PATTER", "MEMENTO", "LABUBU", "BURGER KING WHOPPER"] }
   ];
   // a fixed shuffle for the starting board
   var ORDER = [

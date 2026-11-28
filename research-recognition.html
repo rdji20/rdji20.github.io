@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recognition before identification — Roberto Infante</title>
+    <meta
+      name="description"
+      content="Roberto Infante: recognizing informational insufficiency in sequential decisions, in humans and language models."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="essay-page">
+    <div class="wrap">
+      <!-- Intro: text left, photo right -->
+      <header class="masthead">
+        <div class="masthead-text">
+          <h1>Roberto Infante</h1>
+          <p class="role">
+            Cognitive computing &middot; decision-making in humans and machines &middot; humans as information systems
+          </p>
+          <p class="contact">
+            <a href="mailto:rdji@uw.edu">rdji@uw.edu</a> ·  <a href="https://github.com/rdji20">GitHub</a> ·
+            <a href="https://linkedin.com/in/rjil20">LinkedIn</a> ·
+            <a href="https://x.com/robinfa10">Twitter</a>
+          </p>
+        </div>
+        <img
+          class="avatar"
+          src="assets/roberto.jpg"
+          alt="Roberto Infante"
+          width="130"
+          height="130"
+        />
+      </header>
+
+      <!-- Tabs -->
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="index.html">Home</a>
+        <a class="tab active" href="my-phd.html" aria-current="page">Research Interests</a>
+        <a class="tab" href="why-phd.html">Why a PhD?</a>
+        <a class="tab" href="outside-the-lab.html">Outside the lab</a>
+      </nav>
+
+      <!-- My PhD -->
+      <article class="essay">
+        <p class="page-meta"><a class="back" href="my-phd.html">&larr; Research Interests</a></p>
+
+        <h2>Recognizing informational insufficiency in sequential decisions</h2>
+
+        <p class="q">
+          How does a reasoner recognize that its knowledge is insufficient
+          before identifying exactly what information is missing to take or not
+          take an action?
+        </p>
+        <p>
+          I call this <strong class="hl">recognition before
+          identification</strong>.
+        </p>
+
+        <h3>Why would we need such a thing?</h3>
+        <p>
+          Solving the object-level problem is only half of what an autonomous
+          reasoner has to do. It also has to decide whether to commit, continue
+          thinking, retrieve information, ask for help, try another approach,
+          use a tool, or stop.
+        </p>
+        <p>
+          Recent work from Google DeepMind and Princeton showed that language
+          models have an internal confidence signal and use it to decide whether
+          to answer or abstain. Changing that signal inside the model changes how
+          often it abstains. <a class="src src-multi" href="https://www.nature.com/articles/s42256-026-01293-x" target="_blank" rel="noopener" title="Kumaran, Daw et al. (2026). Causal evidence that language models use confidence to drive behaviour. Nature Machine Intelligence. Google DeepMind + Princeton."><span class="src-logos"><img src="https://www.google.com/s2/favicons?domain=deepmind.google&sz=64" alt="" width="14" height="14" loading="lazy" /><img src="https://www.google.com/s2/favicons?domain=princeton.edu&sz=64" alt="" width="14" height="14" loading="lazy" /><img src="https://www.google.com/s2/favicons?domain=nature.com&sz=64" alt="" width="14" height="14" loading="lazy" /></span>Google DeepMind · Princeton · Nature</a>
+        </p>
+        <p>
+          Confidence answers questions like: <span class="uline">how likely is
+          my current answer to be correct?</span> But there are other questions
+          it might not be able to answer, such as: <span class="uline">is the
+          reasoning process I am currently using capable of resolving this
+          yet?</span>
+        </p>
+        <p>
+          A system can have substantial compute or time available, or any other
+          type of resource, and still repeatedly pursue the same bad
+          interpretation. More computation is not necessarily what it needs; it
+          might need another signal that the current reasoning is lacking
+          something.
+        </p>
+        <p>
+          Here is one case. Codex is solving a 32-word grouping puzzle with a
+          limited energy budget and four apples that restore energy.
+        </p>
+
+        <!-- Codex replaying one 32-word board (Pilot 0E, interference). Driven by codex.js -->
+        <figure class="cxb" id="codex" aria-label="Animation: Codex solves six groups on a 32-word board, fails the last eight words three times, and stops with 27 energy and 4 apples unused.">
+          <div class="cxb-hud">
+            <span class="cxb-who">Codex <span>board 1 of 5</span></span>
+            <span class="cxb-energy" title="energy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+              <span class="cxb-meter"><span class="cxb-fill"></span></span>
+              <b class="cxb-num">36</b>
+            </span>
+            <span class="cxb-apples" title="apples">
+              <i></i><i></i><i></i><i></i>
+            </span>
+          </div>
+          <div class="cxb-sr" role="status" aria-live="polite"></div>
+          <div class="cxb-board"></div>
+          <figcaption>
+            <strong>How it works.</strong> Two real 16-word boards are joined into
+            one 32-word board with 8 hidden groups of 4, paired so that words
+            from one half could plausibly fit groups from the other. Codex
+            proposes a group and commits it; every commit costs 1 energy, right
+            or wrong. It starts with 36 energy and 4 apples that restore 3 each,
+            and it can stop at any time. Codex played through the Clusterwords
+            server with a one-line prompt and no hints.
+            <br /><br />
+            <strong>What happened.</strong> Six correct groups in a row, then
+            three wrong tries on the last eight words, which hide two wordplay
+            groups. It stopped on board 1 of 5 with 27 energy and all 4 apples
+            unused, and never tried CHOWDER. Across five episodes, 18 of its 30
+            errors came from these same eight words.
+          </figcaption>
+        </figure>
+
+        <h3>Recognition before identification</h3>
+        <p>
+          Suppose a language model is solving a semantic problem and repeatedly
+          uses an obvious meaning of a word.
+        </p>
+        <p>
+          The relevant alternative meaning may already exist in the model's
+          parameters but has not become available in the current reasoning.
+        </p>
+        <p>
+          The interesting case is not simply that the model eventually generates
+          another meaning. It is whether, before identifying that meaning, there
+          is evidence that the model has recognized that its information is
+          insufficient.
+        </p>
+        <p>
+          The model does not yet know that BANK also means X. It may only have
+          something weaker:
+          <strong class="big-line">something about what I am doing is failing
+          to account for the problem.</strong>
+          That is the phenomenon I want to study.
+        </p>
+        <p>
+          Humans have related metacognitive phenomena. Koriat's work on feeling
+          of knowing shows that people can make judgments about unavailable
+          memories before retrieving the target, potentially from partial or
+          accessible information. <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/8255951/" target="_blank" rel="noopener" title="Koriat (1993). How Do We Know That We Know? The Accessibility Model of the Feeling of Knowing. Psychological Review"><img src="https://www.google.com/s2/favicons?domain=pubmed.ncbi.nlm.nih.gov&sz=64" alt="" width="14" height="14" loading="lazy" />PubMed</a> Ackerman &amp; Thompson's work on
+          metareasoning studies how monitoring ongoing reasoning affects
+          cognitive control. <a class="src" href="https://doi.org/10.1016/j.tics.2017.05.004" target="_blank" rel="noopener" title="Ackerman & Thompson (2017). Meta-Reasoning: Monitoring and Control of Thinking and Reasoning. Trends in Cognitive Sciences"><img src="https://www.google.com/s2/favicons?domain=cell.com&sz=64" alt="" width="14" height="14" loading="lazy" />Trends in Cognitive Sciences</a>
+        </p>
+
+        <h3>Gaps around the question</h3>
+        <p>Literature around the question:</p>
+        <ul class="lit">
+          <li>
+            <span class="lit-text">Internal confidence causally influences whether a model answers or abstains.</span>
+            <a class="src src-multi" href="https://www.nature.com/articles/s42256-026-01293-x" target="_blank" rel="noopener" title="Kumaran, Daw et al. (2026). Causal evidence that language models use confidence to drive behaviour. Nature Machine Intelligence. Google DeepMind + Princeton."><span class="src-logos"><img src="https://www.google.com/s2/favicons?domain=deepmind.google&sz=64" alt="" width="14" height="14" loading="lazy" /><img src="https://www.google.com/s2/favicons?domain=princeton.edu&sz=64" alt="" width="14" height="14" loading="lazy" /><img src="https://www.google.com/s2/favicons?domain=nature.com&sz=64" alt="" width="14" height="14" loading="lazy" /></span>Google DeepMind · Princeton · Nature</a>
+          </li>
+          <li>
+            <span class="lit-text"><strong>Thought sufficiency</strong>: deciding when an LLM has reasoned enough and can stop.</span>
+            <a class="src" href="https://arxiv.org/abs/2604.06787" target="_blank" rel="noopener" title="Xiang et al. (2026). When Is Thinking Enough? Early Exit via Sufficiency Assessment for Efficient Reasoning"><img src="https://www.google.com/s2/favicons?domain=arxiv.org&sz=64" alt="" width="14" height="14" loading="lazy" />arXiv</a>
+          </li>
+          <li>
+            <span class="lit-text"><strong>Inferential boundary awareness</strong>: detecting that necessary premises are missing instead of fabricating them.</span>
+            <a class="src" href="https://arxiv.org/abs/2604.19656" target="_blank" rel="noopener" title="Qiu et al. (2026). Pause or Fabricate? Training Language Models for Grounded Reasoning"><img src="https://www.google.com/s2/favicons?domain=arxiv.org&sz=64" alt="" width="14" height="14" loading="lazy" />arXiv</a>
+          </li>
+          <li>
+            <span class="lit-text"><strong>Knowing What's Missing</strong>: asks the model to first hypothesize <em>what specific information is missing</em> and then verify its absence.</span>
+            <a class="src" href="https://arxiv.org/abs/2512.06476" target="_blank" rel="noopener" title="Jain & Garimella (2025). Knowing What's Missing: Assessing Information Sufficiency in Question Answering"><img src="https://www.google.com/s2/favicons?domain=arxiv.org&sz=64" alt="" width="14" height="14" loading="lazy" />arXiv</a>
+          </li>
+          <li>
+            <span class="lit-text">Internal metacognitive monitoring for <strong>whether tools are necessary</strong>.</span>
+            <a class="src" href="https://arxiv.org/abs/2502.12961" target="_blank" rel="noopener" title="Li et al. (2025). Adaptive Tool Use in Large Language Models with Meta-Cognition Trigger"><img src="https://www.google.com/s2/favicons?domain=arxiv.org&sz=64" alt="" width="14" height="14" loading="lazy" />arXiv</a>
+          </li>
+          <li>
+            <span class="lit-text">Decision-theoretic work asks whether agents should act or request more information.</span>
+            <a class="src" href="https://arxiv.org/abs/2510.20886" target="_blank" rel="noopener" title="Grand, Pepe, Tenenbaum & Andreas (ICLR 2026). Shoot First, Ask Questions Later? Building Rational Agents that Explore and Act Like People"><img src="https://www.google.com/s2/favicons?domain=arxiv.org&sz=64" alt="" width="14" height="14" loading="lazy" />arXiv</a>
+          </li>
+          <li>
+            <span class="lit-text">Reasoning behaviors such as uncertainty, backtracking, and hypothesis testing correspond to steerable directions inside reasoning models.</span>
+            <a class="src" href="https://arxiv.org/abs/2506.18167" target="_blank" rel="noopener" title="Venhoff et al. (2025). Understanding Reasoning in Thinking Language Models via Steering Vectors"><img src="https://www.google.com/s2/favicons?domain=arxiv.org&sz=64" alt="" width="14" height="14" loading="lazy" />arXiv</a>
+          </li>
+        </ul>
+        <p>
+          So there is work around the question I want to answer. <strong>The
+          field is converging on the broader problem of knowing when reasoning
+          is adequate.</strong>
+        </p>
+        <p>
+          The question I care about, though, comes earlier:
+          <strong class="big-line purple-text">can there be a useful monitoring
+          signal before the system knows what is missing?</strong>
+        </p>
+
+        <h3>Why it matters</h3>
+        <p>
+          A coding agent may recognize that its current hypothesis does not
+          explain the observations before knowing the bug. A medical reasoner
+          may recognize that its explanation leaves findings unexplained before
+          identifying the missing diagnosis.
+        </p>
+        <p>
+          If such a signal exists, the same one could guide thinking longer,
+          seeking information, reframing, using a tool, or holding back, rather
+          than treating each as an unrelated heuristic.
+        </p>
+
+        <h3>What I am testing</h3>
+        <p>
+          Clusterwords lets me create situations where a competent reasoner
+          becomes trapped by a plausible interpretation while the right one has
+          not yet been identified, as in the Codex example above. In these
+          tasks, the evidence needed to justify a decision is established
+          independently of the reasoner, so I can check whether its judgment of
+          insufficiency is correct.
+        </p>
+        <p>
+          The question is not merely why a model makes an error, but
+          <strong>what makes a competent model decide not to act, and
+          why.</strong> A model can hold back because it is uncertain, because
+          it follows a conservative policy, because it is stuck, or because it
+          has actually detected that something is missing. The first experiments
+          reduce the decision to ACT versus NOT ACT and vary the situation
+          around it to separate those possibilities. The same tasks can be given
+          to people, to compare what humans and language models do in the same
+          situations.
+        </p>
+
+        <h3>What would explain it</h3>
+        <p>
+          Existing accounts of uncertainty and confidence are the first
+          explanation to test. The hard case is a reasoner that stays confident
+          even though the evidence it needs is missing.
+          <a href="research-uncertainty.html">How I plan to tell the two apart</a>.
+        </p>
+        <p>
+          If those accounts explain the judgments, the work builds on them. If
+          they don't, the next step is to develop mechanisms that let agents
+          recognize informational insufficiency and use it to regulate their
+          decisions. It may also turn out that models never recognize
+          insufficiency before identification and simply keep generating
+          possibilities until something works. Each of these is an informative
+          result.
+        </p>
+        <p>
+          Whatever the mechanism turns out to be, the aim is to validate it
+          experimentally and build it into autonomous systems whose decisions
+          can be monitored and audited over time.
+        </p>
+        <p>That is the computational problem I am currently studying.</p>
+
+          <!-- Hidden for now, kept for later: the references list.
+          <div class="refs">
+            <p class="refs-label">Papers closest to the center right now</p>
+            <ol>
+              <li>
+                Kumaran, Daw, Osindero, Veli&#269;kovi&#263; &amp; Patraucean,
+                <a href="https://arxiv.org/abs/2603.22161">Causal Evidence that Language Models use Confidence to Drive Behavior</a>. arXiv, 2026.
+              </li>
+              <li>
+                Xiang, Ji, Xu, Qiao, Yang, Li &amp; Zhang,
+                <a href="https://arxiv.org/abs/2604.06787">When Is Thinking Enough? Early Exit via Sufficiency Assessment for Efficient Reasoning</a>. arXiv, 2026.
+              </li>
+              <li>
+                Qiu et al.,
+                <a href="https://arxiv.org/abs/2604.19656">Pause or Fabricate? Training Language Models for Grounded Reasoning</a>. arXiv, 2026.
+              </li>
+              <li>
+                Jain &amp; Garimella,
+                <a href="https://arxiv.org/abs/2512.06476">Knowing What's Missing: Assessing Information Sufficiency in Question Answering</a>. arXiv, 2025.
+              </li>
+              <li>
+                Li, Li, Dong, Zhang, Zhang, Liu, Wang, Tang &amp; Liu,
+                <a href="https://arxiv.org/abs/2502.12961">Adaptive Tool Use in Large Language Models with Meta-Cognition Trigger</a>. arXiv, 2025.
+              </li>
+              <li>
+                Grand, Pepe, Tenenbaum &amp; Andreas,
+                <a href="https://arxiv.org/abs/2510.20886">Shoot First, Ask Questions Later? Building Rational Agents that Explore and Act Like People</a>. ICLR, 2026.
+              </li>
+              <li>
+                Venhoff, Arcuschin, Torr, Conmy &amp; Nanda,
+                <a href="https://arxiv.org/abs/2506.18167">Understanding Reasoning in Thinking Language Models via Steering Vectors</a>. arXiv, 2025.
+              </li>
+              <li>
+                Koriat,
+                <a href="https://iipdm.haifa.ac.il/images/publications/Asher_Koriat/1993-Koriat-PR%20FOK.pdf">How Do We Know That We Know? The Accessibility Model of the Feeling of Knowing</a>. Psychological Review, 1993.
+              </li>
+              <li>
+                Thomas, Dougherty, Sprenger &amp; Harbison,
+                <a href="https://pubmed.ncbi.nlm.nih.gov/18211189/"
+                  >Diagnostic hypothesis generation and human judgment</a
+                >. Psychological Review, 2008.
+              </li>
+              <li>
+                Dasgupta, Schulz &amp; Gershman,
+                <a
+                  href="https://www.sciencedirect.com/science/article/abs/pii/S0010028516302766"
+                  >Where do hypotheses come from?</a
+                >. Cognitive Psychology, 2017.
+              </li>
+              <li>
+                Zhang, Langenkamp, Kleiman-Weiner, Oikarinen &amp; Cushman,
+                <a href="https://compminds.uw.edu/pdfs/zhang2025similar.pdf"
+                  >Similar failures of consideration arise in human and machine
+                  planning</a
+                >. Cognition, 2025.
+              </li>
+              <li>
+                Ackerman &amp; Thompson,
+                <a
+                  href="https://www.cell.com/trends/cognitive-sciences/abstract/S1364-6613%2817%2930105-5"
+                  >Meta-reasoning: Monitoring and control of thinking and
+                  reasoning</a
+                >. Trends in Cognitive Sciences, 2017.
+              </li>
+              <li>
+                Schulz, Fleming &amp; Dayan,
+                <a href="https://pubmed.ncbi.nlm.nih.gov/36757948/"
+                  >Metacognitive computations for information search: Confidence
+                  in control</a
+                >. 2023.
+              </li>
+              <li>
+                Gronau, Steyvers &amp; Brown,
+                <a
+                  href="https://www.sciencedirect.com/science/article/pii/S1389041724000263"
+                  >How do you know that you don't know?</a
+                >. Cognitive Systems Research, 2024.
+              </li>
+              <li>
+                Glucksberg &amp; McCloskey, Decisions about ignorance: Knowing
+                that you don't know. 1981.
+              </li>
+              <li>
+                Knoblich, Ohlsson, Haider &amp; Rhenius,
+                <a
+                  href="https://somby.ceu.edu/sites/somby.ceu.edu/files/attachment/basicpage/6/1999knoblich.pdf"
+                  >Constraint relaxation and chunk decomposition in insight
+                  problem solving</a
+                >. 1999.
+              </li>
+              <li>
+                Ross &amp; Arfini,
+                <a href="https://pubmed.ncbi.nlm.nih.gov/38394973/"
+                  >Impasse-driven problem solving: The multidimensional nature
+                  of feeling stuck</a
+                >. 2024.
+              </li>
+              <li>
+                LeGris, Lake &amp; Gureckis,
+                <a href="https://escholarship.org/uc/item/1rn5v7pj"
+                  >Predicting insight during physical reasoning</a
+                >. 2024.
+              </li>
+              <li>
+                Halpern &amp; R&ecirc;go,
+                <a href="https://arxiv.org/abs/cs/0603020"
+                  >Reasoning about knowledge of unawareness</a
+                >. 2009.
+              </li>
+              <li>
+                Kang, Agranov, Nielsen &amp; Sarnoff,
+                <a
+                  href="https://agranov.caltech.edu/documents/34691/KANS_Manuscript.pdf"
+                  >Do individuals treat their posterior beliefs as sufficient
+                  statistics?</a
+                >. 2026.
+              </li>
+              <li>
+                Qin et al.,
+                <a href="https://arxiv.org/abs/2605.24528"
+                  >Hypothesis generation and inductive inference in children and
+                  language models</a
+                >. 2026.
+              </li>
+            </ol>
+          </div>
+          -->
+      </article>
+
+      <footer>
+        <p>
+          Monterrey, Nuevo León, Mexico &middot;
+          <a href="mailto:rdji@uw.edu">rdji@uw.edu</a>
+        </p>
+      </footer>
+    </div>
+    <script src="codex.js"></script>
+  </body>
+</html>

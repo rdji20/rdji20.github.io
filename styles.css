@@ -1440,7 +1440,8 @@ footer a { color: #777; }
   border-radius: 22px 30px 20px 28px / 26px 20px 30px 22px;
   font-family: var(--sans);
 }
-.cxb figcaption { margin-top: .8rem; font-size: .75rem; color: #999; text-align: center; font-style: normal; }
+.cxb figcaption { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid #efe6db; font-size: .8rem; line-height: 1.55; color: #666; text-align: left; font-style: normal; }
+.cxb figcaption strong { color: #1a1a1a; }
 
 .cxb-hud { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
 .cxb-who { font-size: .85rem; font-weight: 700; color: #1a1a1a; margin-right: auto; }
@@ -1561,3 +1562,99 @@ footer a { color: #777; }
   .cxb-meter { width: 58px; }
   .cxb-who span { display: none; }
 }
+
+/* ---------- literature list (Research Interests): statement, then its source chip ---------- */
+.lit { list-style: none; margin: 1rem 0 1.8rem; padding: 0; }
+.lit li { padding: .85rem 0; border-top: 1px solid #ececec; }
+.lit li:last-child { border-bottom: 1px solid #ececec; }
+.lit-text { display: block; margin-bottom: .35rem; }
+.lit .src { margin-left: 0; }
+
+/* ---------- Research Interests: grid of entries ---------- */
+.ri-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.ri-card {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding: 1.3rem 1.4rem 1.2rem;
+  border: 1px solid #e6e6e6;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.ri-card:hover { border-color: var(--orange); box-shadow: 0 6px 18px rgba(0,0,0,.06); transform: translateY(-2px); }
+.ri-title { font-weight: 700; font-size: 1.05rem; line-height: 1.35; color: #1a1a1a; }
+.ri-desc { font-size: .92rem; line-height: 1.55; color: #555; flex: 1; }
+.ri-more { font-size: .85rem; font-weight: 500; color: var(--orange); }
+.back { font-size: .88rem; color: #777; text-decoration: none; }
+.back:hover { color: #1a1a1a; }
+@media (max-width: 34rem) { .ri-grid { grid-template-columns: 1fr; } }
+
+/* ---------- card thumbnails ---------- */
+.ri-thumb {
+  display: grid;
+  height: 118px;
+  margin: -.3rem -.4rem .3rem;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fcfaf7;
+  border: 1px solid #efe6db;
+  box-sizing: border-box;
+}
+/* 1) the Codex board in miniature: six groups solved, then the last row fails three times */
+.ri-thumb-board { grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(4, 1fr); gap: 4px; }
+.ri-thumb-board i { border-radius: 3px; background: #ece6de; animation: rt-solve 9s ease infinite both; }
+.ri-thumb-board i:nth-child(n+1):nth-child(-n+4) { --c: #f1e7b0; animation-delay: 0.00s; }
+.ri-thumb-board i:nth-child(n+5):nth-child(-n+8) { --c: #cfe5d6; animation-delay: 0.70s; }
+.ri-thumb-board i:nth-child(n+9):nth-child(-n+12) { --c: #d4e2f5; animation-delay: 1.40s; }
+.ri-thumb-board i:nth-child(n+13):nth-child(-n+16) { --c: #f5d3dd; animation-delay: 2.10s; }
+.ri-thumb-board i:nth-child(n+17):nth-child(-n+20) { --c: #e3daf3; animation-delay: 2.80s; }
+.ri-thumb-board i:nth-child(n+21):nth-child(-n+24) { --c: #ece1c2; animation-delay: 3.50s; }
+.ri-thumb-board i:nth-child(n+25) { animation: rt-wrong 9s ease infinite both; }
+@keyframes rt-solve {
+  0%, 2%   { background: #ece6de; }
+  5%       { background: #f6b877; }
+  10%, 90% { background: var(--c); }
+  97%, 100% { background: #ece6de; }
+}
+@keyframes rt-wrong {
+  0%, 52%  { background: #ece6de; translate: 0 0; }
+  55%      { background: #f0b3aa; translate: -2px 0; }
+  57%      { background: #f0b3aa; translate: 2px 0; }
+  59%      { background: #ece6de; translate: 0 0; }
+  63%      { background: #f0b3aa; translate: -2px 0; }
+  65%      { background: #f0b3aa; translate: 2px 0; }
+  67%      { background: #ece6de; translate: 0 0; }
+  71%      { background: #f0b3aa; translate: -2px 0; }
+  73%      { background: #f0b3aa; translate: 2px 0; }
+  76%, 90% { background: #fbe4cc; translate: 0 0; box-shadow: 0 0 0 1px var(--orange) inset; }
+  97%, 100% { background: #ece6de; box-shadow: none; }
+}
+/* 2) the 2x2: conditions 2 and 3 are the critical comparison */
+.ri-thumb-2x2 { grid-template-columns: auto 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 5px; align-items: stretch; }
+.ri-thumb-2x2 b { font-size: .58rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: #999; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+.ri-thumb-2x2 i { display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #ece6de; color: #8a8378; font-style: normal; font-weight: 700; font-size: .85rem; }
+.ri-thumb-2x2 i.key { background: #ece6f5; color: var(--violet); box-shadow: 0 0 0 1.5px var(--violet) inset; }
+@media (prefers-reduced-motion: reduce) {
+  .ri-thumb-board i { animation: none !important; background: var(--c, #fbe4cc); }
+}
+
+/* thumbnails as a full-width hero at the top of each card */
+.ri-card { padding: 0; overflow: hidden; gap: 0; }
+.ri-card > .ri-title { padding: 1.1rem 1.4rem 0; }
+.ri-card > .ri-desc  { padding: .6rem 1.4rem 0; }
+.ri-card > .ri-more  { padding: .8rem 1.4rem 1.2rem; }
+.ri-thumb {
+  height: 170px;
+  margin: 0;
+  padding: 18px 20px;
+  border: 0;
+  border-bottom: 1px solid #efe6db;
+  border-radius: 0;
+}
+.ri-thumb-board { gap: 5px; }
+.ri-thumb-board i { border-radius: 4px; }
+.ri-thumb-2x2 { gap: 7px; background: #f7f4fb; border-bottom-color: #e6dff3; }
+.ri-thumb-2x2 b { font-size: .62rem; }
+.ri-thumb-2x2 i { font-size: 1.05rem; border-radius: 8px; background: #e9e4f1; }
