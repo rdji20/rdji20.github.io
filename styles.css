@@ -972,12 +972,12 @@ footer a { color: #777; }
   --grow-on: 2.4;          /* how much the open cell swells (cells.js reads this) */
   --row-h: 52px;
   --gap-y: 16px;           /* cells -> panel; only the stem bridges it */
-  --cell-tint: #fbe4cc;
-  --panel-tint: #fff5eb;
-  --cell-on: var(--orange);      /* open cell + the travelling drop */
-  --cell-hover: #f8d2ab;
-  --cell-label: #8f4700;
-  --cell-label-on: #1a1a1a;
+  --cell-tint: #e8e8e8;
+  --panel-tint: #f5f5f5;
+  --cell-on: #1a1a1a;            /* open cell + the travelling drop: neutral black */
+  --cell-hover: #dadada;
+  --cell-label: #444;
+  --cell-label-on: #fff;
   --jelly: cubic-bezier(.4, 1.6, .4, 1);
   position: relative;
   padding-top: calc(var(--row-h) + var(--gap-y));   /* room for the cells row */
