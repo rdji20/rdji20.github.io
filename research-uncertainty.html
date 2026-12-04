@@ -51,60 +51,192 @@
         <p class="page-meta"><a class="back" href="my-phd.html">&larr; Research Interests</a></p>
         <h2>Uncertainty vs recognition of insufficiency</h2>
 
+        <h3>The problem</h3>
         <p>
-          Existing accounts of uncertainty and confidence are the first
-          explanation to test for
-          <a href="research-recognition.html">recognition before
-          identification</a>. To test them, uncertainty and insufficiency have
-          to be varied separately.
+          Bounded reasoners do not consider every possible hypothesis,
+          representation, or solution when reasoning.
+        </p>
+        <p>
+          This raised a question: How does a reasoner recognize that the
+          possibilities it is currently considering may not be enough?
         </p>
 
-        <p>Three things are kept apart:</p>
-        <ul class="essay-list">
-          <li><strong>Uncertainty.</strong> Which of the answers I already have is correct?</li>
-          <li><strong>Insufficiency.</strong> Does what I have contain what is necessary?</li>
-          <li><strong>Recognition.</strong> Does the reasoner recognize that what it has may be insufficient?</li>
-        </ul>
-
-        <h3>Four conditions</h3>
+        <h3>Awareness of unawareness</h3>
         <p>
-          In these tasks, the evidence needed to justify a decision is
-          established independently of the reasoner, so whether the information
-          is sufficient is known in advance.
+          We initially approached this through hypothesis spaces. A reasoner
+          might recognize that an important hypothesis is missing without
+          knowing what that hypothesis is.
+        </p>
+        <p>
+          This led to a more fundamental question: how does a reasoner know
+          that it needs to search for something when it cannot yet specify what
+          to search for?
         </p>
         <table class="mtx">
           <thead>
             <tr>
               <th></th>
-              <th>Sufficient</th>
-              <th>Insufficient</th>
+              <th>Believes the set is complete</th>
+              <th>Suspects the set is incomplete</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Correct hypothesis is represented</th>
+              <td data-label="Believes the set is complete">Calibrated completeness</td>
+              <td data-label="Suspects the set is incomplete">False suspicion of incompleteness</td>
+            </tr>
+            <tr>
+              <th>Correct hypothesis is not represented</th>
+              <td data-label="Believes the set is complete">Unaware of unawareness</td>
+              <td data-label="Suspects the set is incomplete"><strong>Awareness of unawareness</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          The bottom-right condition was particularly interesting: how does a
+          reasoner recognize that an important possibility may be missing
+          without already possessing that possibility?
+        </p>
+        <p>
+          We encountered two limitations with the hypothesis-space formulation:
+        </p>
+        <ul class="essay-list">
+          <li>Humans do not necessarily have explicitly formulated hypotheses throughout reasoning.</li>
+          <li>
+            A missing hypothesis is not the only reason why the current basis
+            for reasoning might be inadequate. The limitation could be
+            informational, representational, or computational.
+          </li>
+        </ul>
+        <p>
+          Additionally, having the correct hypothesis does not necessarily mean
+          having enough information to justify it.
+        </p>
+
+        <h3>Recognition of insufficiency</h3>
+        <p>
+          This is why we moved toward recognition of insufficiency of the
+          current reasoning state, rather than restricting ourselves to
+          awareness of an incomplete hypothesis space.
+        </p>
+        <table class="mtx">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Does not suspect insufficiency</th>
+              <th>Suspects insufficiency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Actually sufficient</th>
+              <td data-label="Does not suspect insufficiency">Correct non-detection</td>
+              <td data-label="Suspects insufficiency">False suspicion of insufficiency</td>
+            </tr>
+            <tr>
+              <th>Actually insufficient</th>
+              <td data-label="Does not suspect insufficiency">Unrecognized insufficiency</td>
+              <td data-label="Suspects insufficiency"><strong>Recognized insufficiency</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          This formulation accommodates reasoning without explicit hypotheses
+          and does not require the reasoner to identify what is missing.
+        </p>
+        <p>The questions that emerged:</p>
+        <ul class="essay-list">
+          <li>What constitutes a sufficient reasoning state?</li>
+          <li>How does a reasoner recognize insufficiency without identifying what is missing?</li>
+          <li>What cues give rise to this recognition?</li>
+          <li>Is this recognition already explained by existing accounts of uncertainty, confidence, or progress monitoring?</li>
+        </ul>
+
+        <h3>Why recognition matters</h3>
+        <p>
+          When a reasoner continues working within an insufficient reasoning
+          state, we do not necessarily know why.
+        </p>
+        <p>
+          Did it fail to recognize insufficiency? Did it recognize it but not
+          know how to resolve it? Or did it recognize it and decide not to act?
+        </p>
+        <p>This is why we separated recognition from control and action.</p>
+
+        <h3>Why uncertainty and confidence entered the discussion</h3>
+        <p>
+          Before proposing a computational account of recognition of
+          insufficiency, we need to investigate whether existing mechanisms
+          already explain the phenomenon.
+        </p>
+        <p>
+          Perhaps what we are calling recognition of insufficiency is simply
+          low confidence, uncertainty, or a consequence of insufficient
+          progress.
+        </p>
+        <table class="mtx">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Actually sufficient</th>
+              <th>Actually insufficient</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th>Low uncertainty</th>
-              <td data-label="Sufficient">1. Clear answer, and everything needed is available.</td>
-              <td data-label="Insufficient">3. Little competition between answers, but something necessary is missing.</td>
+              <td data-label="Actually sufficient">1. Confident and adequate</td>
+              <td data-label="Actually insufficient"><strong>3. Confident but inadequate</strong></td>
             </tr>
             <tr>
               <th>High uncertainty</th>
-              <td data-label="Sufficient">2. Several answers compete, but everything needed is available.</td>
-              <td data-label="Insufficient">4. Several answers compete, and something necessary is missing.</td>
+              <td data-label="Actually sufficient"><strong>2. Uncertain but adequate</strong></td>
+              <td data-label="Actually insufficient">4. Uncertain and inadequate</td>
             </tr>
           </tbody>
         </table>
-
-        <h3>The critical comparison</h3>
         <p>
-          Condition 2 against condition 3. In condition 2 the reasoner is
-          uncertain, but nothing is missing. In condition 3 it has little reason
-          to be uncertain, but something necessary is missing.
+          Conditions 2 and 3 are particularly interesting because uncertainty
+          and actual insufficiency point in opposite directions. However, the
+          strongest test would examine whether actual insufficiency predicts
+          recognition after accounting for confidence.
         </p>
         <p>
-          If a reasoner responds to the two in the same way, uncertainty explains
-          recognition and nothing more is needed. If it treats them differently,
-          <strong>uncertainty alone does not explain recognition of
-          insufficiency</strong>.
+          But evaluating those explanations raises another problem: how do we
+          define and differentiate uncertainty, confidence, and insufficiency
+          when a reasoner has not necessarily formulated explicit hypotheses?
+        </p>
+
+        <h3>Where we currently are</h3>
+        <p>
+          We have not established that recognition of insufficiency is a
+          distinct cognitive construct. We want to investigate whether existing
+          accounts explain it, how recognition occurs, and whether humans and
+          LLMs exhibit comparable mechanisms.
+        </p>
+        <p>
+          Uncertainty and confidence entered the research as potential
+          explanations for the phenomenon we were already interested in, not as
+          the original motivation for studying insufficiency.
+        </p>
+
+        <h3>The complete progression</h3>
+        <ol class="essay-list">
+          <li>Bounded reasoners do not consider every possibility.</li>
+          <li>Can they recognize that an important possibility is missing?</li>
+          <li><strong>Matrix 1: Awareness of unawareness.</strong> Actual vs. perceived hypothesis-space completeness.</li>
+          <li><strong>Conceptual limitation.</strong> Explicit hypotheses do not necessarily exist throughout reasoning.</li>
+          <li><strong>Matrix 2: Recognition of insufficiency.</strong> Actual vs. perceived reasoning-state adequacy.</li>
+          <li>Could existing accounts of uncertainty and confidence explain this recognition?</li>
+          <li><strong>Matrix 3: Experimental dissociation.</strong> Actual insufficiency vs. uncertainty.</li>
+          <li><strong>Current conceptual limitation.</strong> How do we characterize uncertainty, confidence, and insufficiency without presupposing explicit hypotheses?</li>
+          <li><strong>Open research problem.</strong> How is insufficiency recognized, and can existing computational accounts explain this recognition?</li>
+        </ol>
+
+        <p>
+          One proposal that follows from this:
+          <a href="research-foi.html">Feeling of Insufficiency (FOI) &rarr;</a>
         </p>
       </article>
 

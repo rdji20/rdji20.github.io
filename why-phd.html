@@ -38,24 +38,73 @@
 
     <!-- Essay -->
     <article class="essay">
-      <div class="tldr">
-        <p class="tldr-label">TL;DR — Why a PhD?</p>
-        <p>
-          My path through building information systems in different contexts (startups, classes and
-          personal projects) kept bringing me back to the same question: how do reasoning systems
-          recognize when what they currently have may be insufficient, and how does that recognition
-          change what they do next? Building products (and failing too) helped me realize that I do not
-          only want to apply existing models; I want to understand this first in humans, compare it with
-          machines, model it computationally and eventually engineer better reasoning systems. Finding
-          cognitive computing gave a name to the area I had been moving toward for 3 years, but now
-          computational cognition and human and machine intelligence are closer to what I want to work
-          on. Why a phd? I realized that wanting a PhD was the wrong way to frame it. The real question
-          was what I wanted to understand badly enough to spend years working on it. I see the PhD as
-          the environment where I can acquire the depth required to contribute meaningful work in
-          intelligence. Regardless of how demanding I know it can get.
-        </p>
-      </div>
+      <h2>Why a PhD?</h2>
+      <p>
+        My path through building information systems in different contexts (startups, classes and
+        personal projects) kept bringing me back to the same question: how do reasoning systems
+        recognize when what they currently have may be insufficient, and how does that recognition
+        change what they do next? Building products (and failing too) helped me realize that I do not
+        only want to apply existing models; I want to understand this first in humans, compare it with
+        machines, model it computationally and eventually engineer better reasoning systems. The field
+        closest to this is computational cognitive science.
+      </p>
+      <p>
+        I realized that wanting a PhD was the wrong way to frame it. The real question was what I wanted
+        to understand badly enough to spend years working on it. I see the PhD as the environment where
+        I can acquire the depth required to contribute meaningful work in intelligence, regardless of
+        how demanding I know it can get.
+      </p>
 
+      <h3>Foundations of research interests</h3>
+      <p>
+        My interest in using language models began while working with Professor Nicholas Belkin on
+        addressing the cold-start problem for a recommendation system during my Capstone. We built a
+        solution using GPT-3 for query expansion to build content-based user profiles. This work
+        introduced me to how recommendation systems can reduce analysis paralysis by limiting
+        information overload, however human irrationality and limitations in statistical reasoning can
+        still prevent us from making statistically optimal choices. This shifted my attention toward
+        engineering artificial systems capable of performing that statistical reasoning, introducing me
+        to prescriptive analytics.
+      </p>
+      <p>
+        With this in mind, to evaluate recurring obstetric questions, I built an automated triage system
+        for my family's medical center using Semantic Kernel for prescriptive system orchestration. Yet,
+        the system produced inconsistent responses depending on patients' familiarity with medical
+        terminology, raising the question: how can we constrain and monitor language models to reduce
+        variability in order to achieve more controllable systems for real-world deployment?
+      </p>
+      <p>
+        Seeking these control methodologies, I pursued mentorship from Dr. Salvador Borrego at SABA,
+        whose statistical process control methods used repeated random sampling and control charts to
+        distinguish ordinary variation from meaningful shifts in presidential campaign polling. I
+        attempted a similar approach in LLM systems using nonconforming control charts for qualitative
+        monitoring in sequential decisions, but struggled to identify the right observable variables to
+        track. This limitation pushed me to explore which underlying latent variables must be captured
+        to monitor the stability of natural language reasoning pipelines, leading to my self-directed
+        research project.
+      </p>
+
+      <h3>Bio</h3>
+      <p>
+        I grew up in <a href="https://en.wikipedia.org/wiki/Monterrey" target="_blank" rel="noopener">Monterrey, Mexico</a>,
+        and spent the first 17 years of my life trying to play soccer professionally. I tried out for
+        many professional teams, which eventually led me to try to go D1 at the
+        <a href="https://www.washington.edu/" target="_blank" rel="noopener">University of Washington</a>.
+        I couldn't do both soccer and engineering at a high level, so sadly I chose engineering, without
+        really knowing which kind. After classes in aerospace, electrical, mechanical and CS, I liked
+        human-computer interaction and data science the most, so I stayed with
+        <a href="https://ischool.uw.edu/" target="_blank" rel="noopener">information sciences</a>.
+        Since graduating I have worked on one goal: LLM-based systems that reliably play
+        <a href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener">Connections</a>
+        better than humans. In 2026 frontier models started solving it, so the question changed to what
+        happened, and whether it generalizes to other problem solving. Cognitive computing gave me an
+        area for that question, and I'm applying to PhD programs to work on it. Meanwhile I'm a PM
+        developing games for Kerma LIVE. I don't really like gambling, but it is fun to work in the
+        cradle of probability and statistics. I still play soccer, just not as fast as before, and I
+        like running and winter sports.
+      </p>
+
+      <!-- The full story is hidden for now; kept for later.
       <details class="essay-more">
         <summary>Read the full story — Why a PhD?</summary>
 
@@ -135,10 +184,11 @@ It was not just because the technology was new. I really like data wrangling, so
       </p>
 
       <p>
-        At that time I was trying to engineer uncertainty directly, through things like Bayes factor
-        comparisons between hypotheses. I did not yet have the cognitive question I have now. I was
-        still trying to score the possibilities and decide between them, instead of asking how those
-        possibilities appeared or how a reasoner knew that what it had was not enough.
+        At that time I was treating it as an engineering problem. I had the model compare candidate
+        groups with something like Bayes factors, and used its uncertainty to decide when to commit and
+        when to keep exploring. I did not yet have the question I have now. I was scoring the options
+        and choosing between them, instead of asking where those options came from, or how a reasoner
+        knows that what it has is not enough.
       </p>
 
       <p>
@@ -146,12 +196,16 @@ It was not just because the technology was new. I really like data wrangling, so
       </p>
 
       <p>
-        First what I realized is that the question was wrongly asked since the beginning... It is not whether
-        you want to do a phd or not. It is about what are you trying to answer, what questions do you have? Have
-        they been answered? Were they answered rightly based on your thinking? I think those things are
-        more important. One thing I do like about telling myself I wanted to do a phd. It was because of that stubbornness where I was telling myself that I wanted to
-        do a phd so that I tried to do research on my own with the help of people from UW, and also why I
-        continued testing NYT connections with LLMs and friends.
+        The first thing I realized is that I had been asking the wrong question from the beginning. It
+        is not whether you want to do a PhD. It is what you are trying to answer. What questions do you
+        have? Have they been answered? Were they answered well, by your own judgment? Those matter more
+        than the degree.
+      </p>
+
+      <p>
+        I am still glad I kept telling myself I wanted a PhD. That stubbornness is why I kept doing
+        research on my own with help from people at UW, and why I kept testing NYT Connections with LLMs
+        and with friends.
       </p>
 
       <p>
@@ -217,6 +271,7 @@ It was not just because the technology was new. I really like data wrangling, so
         help me study properly.
       </p>
       </details>
+      -->
     </article>
 
     <footer>

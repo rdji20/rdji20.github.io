@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Feeling of Insufficiency (FOI) — Roberto Infante</title>
+    <meta
+      name="description"
+      content="Roberto Infante: Feeling of Insufficiency (FOI), a provisional metacognitive construct, and how it would be tested against feeling of knowing, confidence and uncertainty."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="essay-page">
+    <div class="wrap">
+      <!-- Intro: text left, photo right -->
+      <header class="masthead">
+        <div class="masthead-text">
+          <h1>Roberto Infante</h1>
+          <p class="role">
+            Cognitive computing &middot; decision-making in humans and machines &middot; humans as information systems
+          </p>
+          <p class="contact">
+            <a href="mailto:rdji@uw.edu">rdji@uw.edu</a> ·  <a href="https://github.com/rdji20">GitHub</a> ·
+            <a href="https://linkedin.com/in/rjil20">LinkedIn</a> ·
+            <a href="https://x.com/robinfa10">Twitter</a>
+          </p>
+        </div>
+        <img
+          class="avatar"
+          src="assets/roberto.jpg"
+          alt="Roberto Infante"
+          width="130"
+          height="130"
+        />
+      </header>
+
+      <!-- Tabs -->
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="index.html">Home</a>
+        <a class="tab active" href="my-phd.html" aria-current="page">Research Interests</a>
+        <a class="tab" href="why-phd.html">Why a PhD?</a>
+        <a class="tab" href="outside-the-lab.html">Outside the lab</a>
+      </nav>
+
+      <!-- My PhD -->
+      <article class="essay">
+        <p class="page-meta"><a class="back" href="my-phd.html">&larr; Research Interests</a></p>
+        <h2>FOnK vs FOK vs FOI</h2>
+        <p class="sub">A proposal: Feeling of Insufficiency (FOI) as a provisional construct.</p>
+
+        <h3>Metacognitive control</h3>
+        <blockquote class="quote">
+          "Intuitively, one could accurately estimate the probability and cost
+          of future recall if one knew the strength of the target memory, v.
+          However, a key assumption of our model, and the metamemory literature
+          more broadly, is that the meta-level process does not have direct
+          access to this information."
+          <cite>Griffiths</cite>
+        </blockquote>
+        <p>That is, metamemory poses a sequential decision problem.</p>
+
+        <h3>The signals we already have names for</h3>
+        <table class="mtx">
+          <thead>
+            <tr><th>Internal state</th><th>What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mtx-title">"I don't know this." &rarr; FOnK</td>
+              <td data-label="What it means"><strong>Feeling of Not Knowing.</strong> You try to retrieve the answer and have the sense that the information simply isn't available to you. Some research treats FOnK as more than just a very weak FOK, potentially involving partly different cognitive processes.</td>
+            </tr>
+            <tr>
+              <td class="mtx-title">"I can't retrieve it, but I know I know it." &rarr; FOK</td>
+              <td data-label="What it means"><strong>Feeling of Knowing.</strong> You can't produce the answer right now, but you believe the information exists in your memory and that you might recognize or retrieve it later. Think: "I know this person's name... I just can't remember it."</td>
+            </tr>
+            <tr>
+              <td class="mtx-title">"I remember something about hippocampus and replay, but that's not enough to answer properly."</td>
+              <td data-label="What it means">This is more complicated. You <strong>did retrieve relevant information</strong>, but you judge that what you retrieved is incomplete or insufficient. It isn't cleanly described by FOK or FOnK.</td>
+            </tr>
+            <tr>
+              <td class="mtx-title">"This question feels hard." &rarr; FOD</td>
+              <td data-label="What it means"><strong>Feeling of Difficulty.</strong> This concerns the task/process, rather than whether a particular fact exists in memory. You're monitoring how much cognitive effort or difficulty you're experiencing.</td>
+            </tr>
+            <tr>
+              <td class="mtx-title">"I gave an answer, but something feels wrong." &rarr; FOE</td>
+              <td data-label="What it means"><strong>Feeling of Error.</strong> You've already produced an answer or performed some reasoning, but an internal monitoring process signals that there may have been a mistake, even before you can identify exactly what went wrong.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="mtx">
+          <thead>
+            <tr><th>Signal</th><th>Core question</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mtx-title">FOK</td><td data-label="Core question">"Is the unavailable answer somewhere in my knowledge?"</td></tr>
+            <tr><td class="mtx-title">Confidence</td><td data-label="Core question">"How likely is my answer to be correct?"</td></tr>
+            <tr><td class="mtx-title">Difficulty</td><td data-label="Core question">"How hard is this processing?"</td></tr>
+            <tr><td class="mtx-title">Sufficiency / adequacy</td><td data-label="Core question"><strong>"Do I currently have enough information to satisfy this task?"</strong></td></tr>
+            <tr><td class="mtx-title">Control</td><td data-label="Core question">"Given those signals, should I answer, search, ask, or abstain?"</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Feeling of Insufficiency</h3>
+        <p>
+          Current metacognition research can quantify how well humans and
+          artificial systems estimate whether an answer is likely to be correct.
+          Recent work shows that these confidence signals can exert powerful
+          control over behavior: in large language models, confidence predicts
+          abstention with standardized effects approaching 1.0 and can be
+          manipulated causally to alter whether models answer or abstain.
+          <a class="src src-multi" href="https://www.nature.com/articles/s42256-026-01293-x" target="_blank" rel="noopener" title="Kumaran, Daw et al. (2026). Causal evidence that language models use confidence to drive behaviour. Nature Machine Intelligence."><span class="src-logos"><img src="https://www.google.com/s2/favicons?domain=deepmind.google&sz=64" alt="" width="14" height="14" loading="lazy" /><img src="https://www.google.com/s2/favicons?domain=princeton.edu&sz=64" alt="" width="14" height="14" loading="lazy" /><img src="https://www.google.com/s2/favicons?domain=nature.com&sz=64" alt="" width="14" height="14" loading="lazy" /></span>Google DeepMind · Princeton · Nature</a>
+        </p>
+        <p>
+          However, correctness confidence does not exhaust the metacognitive
+          problem faced by an intelligent system. An agent may be highly
+          confident that the information currently available to it is correct
+          while simultaneously recognizing that this information is
+          insufficient for the requirements of the task.
+        </p>
+        <p>
+          I propose <strong class="hl">Feeling of Insufficiency (FOI)</strong>
+          as a provisional construct for this candidate monitoring state: the
+          judgment that task-relevant knowledge is accessible but inadequate
+          for satisfying the current cognitive goal.
+        </p>
+        <p class="formula">
+          Confidence <span class="dim">Is what I have likely to be correct?</span>
+        </p>
+        <p class="formula">
+          FOI <span class="dim">Is what I have enough for what I need to do?</span>
+        </p>
+        <p>
+          The project does not assume that FOI is a novel or independent
+          psychological mechanism. Prior research has examined knowledge
+          sufficiency, information seeking, partial knowledge, confidence, and
+          related metacognitive phenomena. The central empirical question is
+          whether task-relative knowledge sufficiency can be isolated as a
+          measurable monitoring variable that explains cognition and control
+          beyond established constructs such as confidence, uncertainty,
+          feeling of knowing, feeling of not knowing, and perceived difficulty.
+        </p>
+
+        <h3>Confidence and sufficiency can dissociate</h3>
+        <p>Imagine a person or LLM retrieves:</p>
+        <blockquote class="quote">"Hippocampal replay occurs during sleep and is associated with consolidation."</blockquote>
+        <p>
+          For "What phenomenon is associated with consolidation during sleep?"
+          that may be sufficient. But for "Evaluate the evidence that
+          hippocampal replay causally drives systems consolidation and discuss
+          competing accounts", the <strong>same retrieved information</strong>
+          is inadequate.
+        </p>
+        <p>
+          So the internal evidence hasn't necessarily changed. The task
+          criterion has. That gives something a confidence-threshold account
+          does not fully isolate:
+        </p>
+        <p class="formula">S = f(available information, required information)</p>
+        <p>rather than simply:</p>
+        <p class="formula">C = P(answer correct)</p>
+
+        <h3>What would make FOI a real construct</h3>
+        <ol class="essay-list">
+          <li>
+            <strong>Task-relative sensitivity.</strong> The same accessible
+            knowledge should sometimes be judged sufficient and sometimes
+            insufficient depending on what the task demands. Otherwise you're
+            probably just measuring how much someone knows.
+          </li>
+          <li>
+            <strong>Discriminant validity.</strong> FOI cannot simply be a
+            renamed confidence scale. The constructs should be related, but
+            not identical.
+          </li>
+          <li>
+            <strong>Incremental validity.</strong> Take a baseline model that
+            predicts control behavior from confidence, FOK, uncertainty and
+            difficulty, then add FOI. If adding FOI produces no reliable
+            improvement in out-of-sample prediction, that's bad news for FOI.
+            If it improves prediction substantially and reproducibly, existing
+            constructs leave something unexplained.
+          </li>
+          <li>
+            <strong>Criterion validity.</strong> If someone says "What I
+            currently know isn't enough", then giving them additional relevant
+            information should, on average, have greater informational value
+            than when they say "I already know enough". That gives a ground
+            truth independent of the self-report.
+          </li>
+        </ol>
+        <p>
+          This provides a falsifiable research program. If sufficiency
+          judgments collapse statistically and experimentally into existing
+          measures, FOI should be rejected as a distinct construct. If they
+          dissociate from those measures, track objective information
+          inadequacy, and independently predict adaptive information seeking or
+          continued cognition, this would identify an additional component of
+          metacognitive monitoring.
+        </p>
+
+        <h3>Questions</h3>
+        <ul class="essay-list">
+          <li>Can someone have <strong>high FOK and high insufficiency simultaneously</strong>?</li>
+          <li>Does insufficiency change when <strong>task requirements change</strong>, even when accessible knowledge stays similar?</li>
+          <li>Does it predict <strong>continued search, retrieval, asking, or revision</strong>?</li>
+          <li>Does it explain something beyond confidence, uncertainty, difficulty, etc.?</li>
+          <li>Is the experience specifically about <strong>adequacy/completeness of accessible information</strong>, rather than merely correctness or retrievability?</li>
+          <li>Can an analogous monitoring process be meaningfully compared across humans and LLMs?</li>
+        </ul>
+        <p>
+          The broader goal is then to ask whether this computation, determining
+          not merely whether one is likely to be correct but whether one knows
+          enough for the current goal, can be characterized comparatively in
+          human and artificial cognitive systems.
+        </p>
+      </article>
+
+      <footer>
+        <p>
+          Monterrey, Nuevo León, Mexico &middot;
+          <a href="mailto:rdji@uw.edu">rdji@uw.edu</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

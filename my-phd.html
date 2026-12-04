@@ -48,15 +48,6 @@
 
       <!-- My PhD -->
       <article class="essay">
-        <p class="page-meta">
-          <span class="date-chip">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            <time datetime="2026-11-27">November 27, 2026</time>
-          </span>
-        </p>
-
-        <h2>Research Interests</h2>
-
         <div class="ri-grid">
           <a class="ri-card" href="research-recognition.html">
             <span class="ri-thumb ri-thumb-board" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -71,7 +62,45 @@
               <b>High uncertainty</b><i class="key">2</i><i>4</i>
             </span>
             <span class="ri-title">Uncertainty vs recognition of insufficiency</span>
-            <span class="ri-desc">Can existing accounts of uncertainty explain it? Four conditions that vary uncertainty and sufficiency separately, and the comparison that decides it.</span>
+            <span class="ri-desc">Can existing models of uncertainty explain how a reasoner recognizes that its information is insufficient? I compare a reasoner that is uncertain but has everything it needs with one that is confident but missing something.</span>
+            <span class="ri-more">Read &rarr;</span>
+          </a>
+          <a class="ri-card" href="research-simulation.html">
+            <span class="ri-thumb ri-thumb-imagine" aria-hidden="true">
+              <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">
+                <!-- the real path so far -->
+                <path class="im-real" d="M150 142 L150 86" />
+                <!-- two imagined routes -->
+                <path class="im-ghost im-left" d="M150 86 C150 52, 96 60, 62 30" />
+                <path class="im-ghost im-right" d="M150 86 C150 52, 204 60, 238 30" />
+                <!-- what each route leads to -->
+                <circle class="im-goal im-water" cx="56" cy="24" r="9" />
+                <circle class="im-goal im-food" cx="244" cy="24" r="9" />
+                <!-- the imagined selves, one route at a time -->
+                <circle class="im-self-ghost" r="6">
+                  <animateMotion dur="4s" repeatCount="indefinite" keyTimes="0;0.45;0.5;1" keyPoints="0;1;1;1" calcMode="linear" path="M150 86 C150 52, 96 60, 62 30" />
+                  <animate attributeName="opacity" dur="4s" repeatCount="indefinite" keyTimes="0;0.05;0.4;0.5;1" values="0;.75;.75;0;0" />
+                </circle>
+                <circle class="im-self-ghost" r="6">
+                  <animateMotion dur="4s" repeatCount="indefinite" keyTimes="0;0.5;0.95;1" keyPoints="0;0;1;1" calcMode="linear" path="M150 86 C150 52, 204 60, 238 30" />
+                  <animate attributeName="opacity" dur="4s" repeatCount="indefinite" keyTimes="0;0.5;0.55;0.9;1" values="0;0;.75;.75;0" />
+                </circle>
+                <!-- the animal, paused at the decision point -->
+                <circle class="im-self" cx="150" cy="86" r="8" />
+              </svg>
+            </span>
+            <span class="ri-title">How can we engineer the agranular prefrontal cortex?</span>
+            <span class="ri-desc">A mammal pauses at a decision point and imagines its options before moving. What triggers that, and can the mechanism be developed in artificial reasoning systems?</span>
+            <span class="ri-more">Read &rarr;</span>
+          </a>
+          <a class="ri-card" href="research-foi.html">
+            <span class="ri-thumb ri-thumb-foi" aria-hidden="true">
+              <span class="foi-label">what I have</span>
+              <span class="foi-line"><i class="have"></i><i class="gap"></i><b>?</b></span>
+              <span class="foi-label foi-q">is it enough?</span>
+            </span>
+            <span class="ri-title">FOnK vs FOK vs FOI</span>
+            <span class="ri-desc">A proposal. Feeling of Insufficiency (FOI): the judgment that task-relevant knowledge is accessible but inadequate for the current goal, and how to test whether it is distinct from feeling of knowing and confidence.</span>
             <span class="ri-more">Read &rarr;</span>
           </a>
         </div>

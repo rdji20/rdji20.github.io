@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How can we engineer the agranular prefrontal cortex? — Roberto Infante</title>
+    <meta
+      name="description"
+      content="Roberto Infante: research interest in the agranular prefrontal cortex and how a brain decides when to simulate its options."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="essay-page">
+    <div class="wrap">
+      <!-- Intro: text left, photo right -->
+      <header class="masthead">
+        <div class="masthead-text">
+          <h1>Roberto Infante</h1>
+          <p class="role">
+            Cognitive computing &middot; decision-making in humans and machines &middot; humans as information systems
+          </p>
+          <p class="contact">
+            <a href="mailto:rdji@uw.edu">rdji@uw.edu</a> ·  <a href="https://github.com/rdji20">GitHub</a> ·
+            <a href="https://linkedin.com/in/rjil20">LinkedIn</a> ·
+            <a href="https://x.com/robinfa10">Twitter</a>
+          </p>
+        </div>
+        <img
+          class="avatar"
+          src="assets/roberto.jpg"
+          alt="Roberto Infante"
+          width="130"
+          height="130"
+        />
+      </header>
+
+      <!-- Tabs -->
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="index.html">Home</a>
+        <a class="tab active" href="my-phd.html" aria-current="page">Research Interests</a>
+        <a class="tab" href="why-phd.html">Why a PhD?</a>
+        <a class="tab" href="outside-the-lab.html">Outside the lab</a>
+      </nav>
+
+      <!-- My PhD -->
+      <article class="essay">
+        <p class="page-meta"><a class="back" href="my-phd.html">&larr; Research Interests</a></p>
+        <h2>How can we engineer the agranular prefrontal cortex?</h2>
+        <p>
+          Well, maybe not entirely, but the processes that it does are worth
+          understanding this subsystem of the human brain and see whether we
+          can develop this mechanism in artificial reasoning systems for
+          decision making.
+        </p>
+        <p class="sub">
+          Speculation on what triggers simulation, and what it could mean for
+          AI systems. Notes from reading Max Bennett's
+          <em>A Brief History of Intelligence</em>.
+        </p>
+
+        <figure class="figure paper-fig">
+          <img src="assets/apfc-cortex-types.png" alt="Agranular, dysgranular and granular cortex side by side, showing prediction neurons, prediction-error neurons, granule cells and precision cells across the cortical layers." width="1400" height="1069" loading="lazy" />
+          <figcaption>
+            Agranular, dysgranular and granular cortex. Figure from Barrett &amp;
+            Simmons,
+            <a href="https://doi.org/10.1038/nrn3950" target="_blank" rel="noopener">Interoceptive predictions in the brain</a>,
+            Nature Reviews Neuroscience, 2015.
+          </figcaption>
+        </figure>
+
+        <h3>Context</h3>
+        <p>
+          In a mammal's column of the sensory cortex, the primary input comes
+          from external sensors, such as eyes, ears and skin. Similarly, the
+          primary input to the agranular prefrontal cortex (aPFC) comes from
+          the hippocampus, hypothalamus, and amygdala. This suggests that the
+          aPFC treats sequences of places, valence activations, and internal
+          affective states the way the sensory neocortex treats sequences of
+          sensory information.
+        </p>
+        <p>
+          There is a suggestion that maybe the aPFC is always observing, in
+          some specific case, a rat's basal-ganglia-driven choices and asking,
+          "Why did the basal ganglia choose this?" (facilitating movement is
+          one of the basal ganglia's main roles). The aPFC of a given rat might
+          learn that when it wakes up and has specific hypothalamic
+          activations, it always runs down to the river and consumes water. The
+          aPFC might learn that the why of that hypothalamic behavior is "to
+          get water". So in similar circumstances, the aPFC can predict what
+          the animal will do before the basal ganglia triggers any behavior. It
+          can predict that when thirsty, the animal will run toward nearby
+          water.
+        </p>
+        <p>
+          The aPFC learns to model the animal itself, inferring the intent of
+          the behavior it observes, and uses this intent to predict what the
+          animal will do next.
+        </p>
+        <p>
+          Recording studies corroborate the idea of the aPFC creating a model
+          of an animal's goals. If you look at a recording of the aPFC of a
+          rat, there are patterns of activity that encode the task the rat is
+          performing, with specific populations of neurons selectively firing
+          only at specific locations within a complex task sequence, reliably
+          tracking progress toward an imagined goal.
+        </p>
+
+        <h3>Steps for vicarious trial and error</h3>
+        <ol class="essay-list">
+          <li>Uncertainty causes hesitation.</li>
+          <li>Options are simulated.</li>
+          <li>A choice is made.</li>
+        </ol>
+
+        <h3>Three states</h3>
+        <p>The columns in the aPFC might always be in one of three states:</p>
+        <ol class="essay-list">
+          <li>Silent.</li>
+          <li>Recognize an intent and predict the same next behavior.</li>
+          <li>
+            Recognize an intent but predict different and inconsistent
+            behaviors. (Some columns predict "I'm going left for water!" and
+            other columns predict "I'm going right to get food!")
+          </li>
+        </ol>
+        <p>
+          The aPFC of mammals gets most excited when something goes wrong or
+          something unexpected happens in an ongoing task.
+        </p>
+        <p>
+          The degree of disagreement of predictions is a measure of
+          uncertainty. In ML, an ensemble of different models makes
+          predictions, and the more divergent such predictions, the more
+          uncertainty there is reported to be.
+        </p>
+        <p>
+          This uncertainty is what triggers simulations in mammals' brains. The
+          aPFC can then trigger a global pause signal by connecting directly to
+          specific parts of the basal ganglia; aPFC activity has been shown to
+          correlate with levels of uncertainty. It is when things change or are
+          hard that animals pause to engage in vicarious trial and error.
+        </p>
+        <p>
+          Uncertainty could also be measured in the basal ganglia. Perhaps
+          there are parallel actor-critic systems, each making independent
+          predictions about the next best action, and divergence in their
+          predictions is what triggers pausing.
+        </p>
+        <p>
+          This provides a speculation for how mammal brains face the challenge
+          of deciding when to go through the effort of simulating things. If
+          events are unfolding as one would expect, there is no reason to waste
+          time and energy simulating options, and it is easier to just let the
+          basal ganglia drive decisions (model-free learning, system 1). But
+          when uncertainty emerges (something new appears, a contingency is
+          broken, costs are close to benefits), simulation is triggered.
+        </p>
+        <blockquote class="quote">
+          "When rats come to a decision point, they sometimes pause and look
+          back and forth as if deliberating over the choice; at other times,
+          they proceed as if they have already made their decision. In the
+          1930s, this pause-and-look behavior was termed 'vicarious trial and
+          error' (VTE), with the implication that the rat was 'thinking about
+          the future'."
+          <cite>A. D. Redish, 2016</cite>
+        </blockquote>
+
+        <h3>Measuring uncertainty</h3>
+        <p>
+          In the weak-to-strong generalization article from OpenAI, they talk
+          about how we can extract knowledge of what a system already knows
+          about the task of interest, as it should probably have a salient
+          representation of that task.
+        </p>
+        <p>
+          Layer four in the sensory cortex is where raw sensory input flows
+          into a neocortical column. Layer four is speculated to have the role
+          of pushing the rest of the neocortical column to render a simulation
+          that is matched with incoming sensory data, which is "perception by
+          inference". When the neocortical column is engaged in simulating,
+          though, the layer-four activity declines as active incoming sensory
+          input is suppressed.
+        </p>
+      </article>
+
+      <footer>
+        <p>
+          Monterrey, Nuevo León, Mexico &middot;
+          <a href="mailto:rdji@uw.edu">rdji@uw.edu</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
