@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Awareness of unawareness — Roberto Infante</title>
+    <meta
+      name="description"
+      content="Roberto Infante: awareness of unawareness and decision theory."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="essay-page">
+    <div class="wrap">
+      <!-- Intro: text left, photo right -->
+      <header class="masthead">
+        <div class="masthead-text">
+          <h1>Roberto Infante</h1>
+          <p class="role">
+            Cognitive computing &middot; decision-making in humans and machines &middot; humans as information systems
+          </p>
+          <p class="contact">
+            <a href="mailto:rdji@uw.edu">rdji@uw.edu</a> ·  <a href="https://github.com/rdji20">GitHub</a> ·
+            <a href="https://linkedin.com/in/rjil20">LinkedIn</a> ·
+            <a href="https://x.com/robinfa10">Twitter</a>
+          </p>
+        </div>
+        <img
+          class="avatar"
+          src="assets/roberto.jpg"
+          alt="Roberto Infante"
+          width="130"
+          height="130"
+        />
+      </header>
+
+      <!-- Tabs -->
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="index.html">Home</a>
+        <a class="tab active" href="my-phd.html" aria-current="page">Research Interests</a>
+        <a class="tab" href="why-phd.html">Why a PhD?</a>
+        <a class="tab" href="outside-the-lab.html">Outside the lab</a>
+      </nav>
+
+      <!-- My PhD -->
+      <article class="essay">
+        <p class="page-meta"><a class="back" href="my-phd.html">&larr; Research Interests</a></p>
+        <h2>Awareness of unawareness</h2>
+        <p class="sub">In decision theory, awareness of unawareness is when an agent at least suspects that there is some possibility it is unaware of, without being able to say what it is.</p>
+
+        <table class="mtx">
+          <thead>
+            <tr><th>Cognitive condition</th><th>Doctor's reasoning</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mtx-title">Uncertainty</td>
+              <td data-label="Doctor's reasoning">I know diseases A and B exist, but I don't know which one the patient has.</td>
+            </tr>
+            <tr>
+              <td class="mtx-title">Unawareness</td>
+              <td data-label="Doctor's reasoning">Disease C exists, but it is not part of what I can currently conceive of as a possibility.</td>
+            </tr>
+            <tr>
+              <td class="mtx-title">Awareness of unawareness</td>
+              <td data-label="Doctor's reasoning">I am considering diseases A and B, but I suspect there might be another possibility that I cannot currently identify.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          In decision theory, this is known as a catch-all state. Machina
+          (2003) proposed representing unforeseen possibilities through a state
+          equivalent to "none of the above." Karni and Vier&oslash; (2017)
+          subsequently examined the limitations of this approach.
+        </p>
+        <p>Suppose the actual world contains four possibilities.</p>
+        <figure class="figure dm-fig">
+          <svg viewBox="0 0 700 300" role="img" aria-label="The actual world, omega, contains four possibilities. A and B are in S, the identified possibilities. C and D are in S complement, the unidentified possibilities.">
+            <g font-family="Roboto, system-ui, sans-serif" fill="#1a1a1a" text-anchor="middle">
+              <text x="350" y="30" font-size="17">Actual world &Omega;</text>
+              <rect x="20" y="48" width="660" height="240" rx="18" fill="#f5f5f5" stroke="#bbb" stroke-width="1.5" />
+              <rect x="42" y="70" width="296" height="196" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6" />
+              <text x="190" y="104" font-size="17" font-weight="700">S</text>
+              <circle cx="124" cy="166" r="36" fill="#e8e8e8" stroke="#1a1a1a" stroke-width="1.5" />
+              <text x="124" y="174" font-size="22" font-weight="700">A</text>
+              <circle cx="256" cy="166" r="36" fill="#e8e8e8" stroke="#1a1a1a" stroke-width="1.5" />
+              <text x="256" y="174" font-size="22" font-weight="700">B</text>
+              <text x="190" y="246" font-size="14">Identified possibilities</text>
+              <rect x="362" y="70" width="296" height="196" rx="14" fill="#fdf3e7" stroke="#E77500" stroke-width="1.6" stroke-dasharray="7 6" />
+              <text x="510" y="104" font-size="17" font-weight="700">S<tspan dy="-6" font-size="11">c</tspan></text>
+              <circle cx="444" cy="166" r="36" fill="#fbe4cc" stroke="#E77500" stroke-width="1.5" />
+              <text x="444" y="174" font-size="22" font-weight="700">C</text>
+              <circle cx="576" cy="166" r="36" fill="#fbe4cc" stroke="#E77500" stroke-width="1.5" />
+              <text x="576" y="174" font-size="22" font-weight="700">D</text>
+              <text x="510" y="246" font-size="14">Unidentified possibilities</text>
+            </g>
+          </svg>
+        </figure>
+        <p>The agent could assign</p>
+        <p class="formula">P(A) = 0.5 &nbsp;&nbsp; P(B) = 0.3 &nbsp;&nbsp; P(S<sup>c</sup>) = 0.2</p>
+        <p>
+          The agent is uncertain about whether A, B, or something else is
+          true, while remaining unaware of the specific possibilities C and D.
+          So the agent simultaneously experiences uncertainty and awareness of
+          unawareness.
+        </p>
+        <p>
+          <strong>There is a difference between representing the existence of
+          unknown possibilities and representing the unknown possibilities
+          themselves.</strong>
+        </p>
+
+        <p>
+          Decision theory supplies the criterion for what counts as a rational
+          decision. The standard criterion is expected utility. In situations
+          of <strong>uncertainty</strong> one should prefer the option with the
+          greatest <strong>expected value</strong>, where value is according to
+          the agent in question.
+        </p>
+        <figure class="figure dm-fig">
+          <svg viewBox="0 0 700 500" role="img" aria-label="Beliefs, assumptions and preferences of the decision maker, as tacit and explicit knowledge, feed decision making. Decision making can be rational or irrational. Decision theory supplies the criterion for rational. A rational decision leads to a final choice: prompt action or not prompt action.">
+            <defs>
+              <marker id="dm-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#1a1a1a" stroke-width="1.3" /></marker>
+            </defs>
+            <g font-family="Roboto, system-ui, sans-serif" fill="#1a1a1a">
+              <rect x="150" y="8" width="540" height="118" rx="12" fill="#f5f5f5" stroke="#d9d9d9" />
+              <text x="420" y="30" text-anchor="middle" font-size="13">Beliefs, assumptions, preferences of decision maker</text>
+              <rect x="170" y="44" width="240" height="68" rx="8" fill="#fff" stroke="#bbb" />
+              <text x="290" y="66" text-anchor="middle" font-size="13" font-weight="700">Tacit (implicit) knowledge</text>
+              <text x="290" y="84" text-anchor="middle" font-size="10.5" fill="#555">Intuition, experience, insight that is</text>
+              <text x="290" y="98" text-anchor="middle" font-size="10.5" fill="#555">difficult to convey through verbalization</text>
+              <rect x="430" y="44" width="240" height="68" rx="8" fill="#fff" stroke="#bbb" />
+              <text x="550" y="66" text-anchor="middle" font-size="13" font-weight="700">Explicit knowledge</text>
+              <text x="550" y="84" text-anchor="middle" font-size="10.5" fill="#555">Readily articulated, codified,</text>
+              <text x="550" y="98" text-anchor="middle" font-size="10.5" fill="#555">stored and accessed</text>
+
+              <line x1="330" y1="112" x2="405" y2="166" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
+              <line x1="510" y1="112" x2="435" y2="166" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
+
+              <rect x="320" y="170" width="200" height="56" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray="5 4" />
+              <text x="420" y="204" text-anchor="middle" font-size="17" font-weight="700">Decision making</text>
+
+              <line x1="385" y1="226" x2="350" y2="268" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
+              <line x1="455" y1="226" x2="490" y2="268" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
+
+              <rect x="270" y="272" width="140" height="46" rx="23" fill="#1a1a1a" />
+              <text x="340" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Rational</text>
+              <rect x="430" y="272" width="140" height="46" rx="23" fill="#fff" stroke="#bbb" />
+              <text x="500" y="300" text-anchor="middle" font-size="14" fill="#777">Irrational</text>
+
+              <rect x="8" y="232" width="200" height="126" rx="12" fill="#f5f5f5" stroke="#d9d9d9" />
+              <text x="22" y="254" font-size="13" font-weight="700">Decision theory</text>
+              <text x="22" y="274" font-size="10.5" fill="#555">Relative to some criterion or theory:</text>
+              <text x="22" y="289" font-size="10.5" fill="#555">expected utility, achievement of a</text>
+              <text x="22" y="304" font-size="10.5" fill="#555">goal, calibration, other...</text>
+              <text x="22" y="324" font-size="10.5" font-weight="700">Decision theory helps supply</text>
+              <text x="22" y="339" font-size="10.5" font-weight="700">the criterion</text>
+              <line x1="208" y1="295" x2="266" y2="295" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
+
+              <line x1="330" y1="318" x2="310" y2="358" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
+              <rect x="240" y="362" width="130" height="42" rx="21" fill="#fff" stroke="#1a1a1a" />
+              <text x="305" y="388" text-anchor="middle" font-size="13" font-weight="700">Final choice</text>
+
+              <line x1="280" y1="404" x2="235" y2="444" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
+              <line x1="330" y1="404" x2="375" y2="444" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
+              <rect x="150" y="448" width="130" height="40" rx="8" fill="#fff" stroke="#bbb" />
+              <text x="215" y="473" text-anchor="middle" font-size="12.5">Prompt action</text>
+              <rect x="330" y="448" width="150" height="40" rx="8" fill="#fff" stroke="#bbb" />
+              <text x="405" y="473" text-anchor="middle" font-size="12.5">Not prompt action</text>
+            </g>
+          </svg>
+        </figure>
+        <p>
+          Expected utility takes the possible states of the world and the
+          possible outcomes as given. The agent is uncertain about which state
+          is true, but it knows what the states are.
+        </p>
+        <p>
+          Bounded reasoners do not consider every possible hypothesis,
+          representation, or solution when reasoning. So a state or an outcome
+          that matters can be absent from what the agent is considering. This
+          is <strong>unawareness</strong>.
+        </p>
+        <p>
+          An agent that does not suspect anything is missing cannot use that
+          in its reasoning about what to do. An agent that at least suspects
+          there is something it is unaware of can. This second case is
+          <strong>awareness of unawareness</strong>.
+        </p>
+        <p>
+          Decision theory already treats getting more information as a choice
+          like any other.
+        </p>
+        <blockquote class="quote">
+          "The idea is that seeking more evidence is an action that is
+          choice-worthy just in case the expected utility of seeking further
+          evidence before making one's decision is greater than the expected
+          utility of making the decision on the basis of existing evidence."
+          <cite>Steele and Stef&aacute;nsson, <a href="https://plato.stanford.edu/entries/decision-theory/">Decision Theory</a>, Stanford Encyclopedia of Philosophy</cite>
+        </blockquote>
+        <p class="formula">
+          b<sub>t</sub>
+          <span class="rel"><span class="rel-label">action</span><span>&#10230;</span></span>
+          <span style="font-style: normal">new evidence</span>
+          <span class="rel"><span class="rel-label">update</span><span>&#10230;</span></span>
+          b<sub>t+1</sub>
+        </p>
+        <p>
+          With awareness of unawareness the agent has a reason to seek more
+          evidence, but it cannot say what evidence it is looking for. This is
+          where my question about
+          <a href="research-recognition.html">recognition before identification</a>
+          comes from.
+        </p>
+        <p>
+          When the missing possibility does arrive, the agent has to revise
+          its beliefs. Reverse Bayesianism (Karni and Vier&oslash;) is a rule
+          for that moment. Merely becoming aware of the new possibility should
+          not by itself alter the relative odds between the previously
+          recognized possibilities. The rule is debated, and it is a rule for
+          after the possibility arrives.
+        </p>
+
+        <h3>Where we currently are</h3>
+        <p>
+          I still don't know if awareness of unawareness is a state or a
+          combination of states, or a metric. What I do think is that this
+          event is something that can be used for comparison between different
+          "rational" or "normative" agents for decision making understanding.
+          This is because it is a term used in decision theory philosophy. So
+          what we can do is an approach on defining awareness of unawareness
+          and then see if some terms are superclass, siblings or subclass.
+        </p>
+      </article>
+
+      <footer>
+        <p>
+          Monterrey, Nuevo León, Mexico &middot;
+          <a href="mailto:rdji@uw.edu">rdji@uw.edu</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

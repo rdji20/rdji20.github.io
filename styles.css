@@ -1735,3 +1735,17 @@ footer a { color: #777; }
 }
 .ri-card:nth-child(1) > .ri-title::before { background: var(--violet); color: #fff; }
 .ri-card:nth-child(2) > .ri-title::before { background: var(--orange); color: #1a1a1a; }
+
+/* Awareness of unawareness tile: a represented space with something outside it */
+.ri-thumb-space { display: block; padding: 10px; background: #f5f5f5; border-bottom-color: #e2e2e2; }
+.ri-thumb-space svg { display: block; width: 100%; height: 100%; }
+
+/* References block at the end of a research page: smaller and muted so it
+   reads as links, not as part of the main text */
+.refs { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid #e2e2e2; }
+.refs h3 { margin: 0 0 .4rem; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #888; }
+.refs .lit { margin: 0; }
+.refs .lit li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; padding: .5rem 0; border: 0; font-size: .86rem; line-height: 1.45; color: #666; }
+.refs .lit li:last-child { border: 0; }
+.refs .lit-text { display: inline; margin: 0; }
+.refs .lit-text strong { font-weight: 600; color: #444; }

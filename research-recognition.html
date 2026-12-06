@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Recognition before identification — Roberto Infante</title>
+    <title>Recognition of insufficiency — Roberto Infante</title>
     <meta
       name="description"
       content="Roberto Infante: recognizing informational insufficiency in sequential decisions, in humans and language models."
@@ -57,36 +57,33 @@
           before identifying exactly what information is missing to take or not
           take an action?
         </p>
-        <p>
-          I call this <strong class="hl">recognition before
-          identification</strong>.
-        </p>
 
         <h3>Why would we need such a thing?</h3>
         <p>
-          Solving the object-level problem is only half of what an autonomous
-          reasoner has to do. It also has to decide whether to commit, continue
-          thinking, retrieve information, ask for help, try another approach,
-          use a tool, or stop.
+          Language model agents are becoming more autonomous in sequential
+          decisions. An autonomous reasoner has to do more than solve the
+          problem in front of it. It also has to decide whether to commit,
+          continue thinking, retrieve information, ask for help, try another
+          approach, use a tool, or stop.
         </p>
         <p>
-          Recent work from Google DeepMind and Princeton showed that language
-          models have an internal confidence signal and use it to decide whether
-          to answer or abstain. Changing that signal inside the model changes how
-          often it abstains. <a class="src src-multi" href="https://www.nature.com/articles/s42256-026-01293-x" target="_blank" rel="noopener" title="Kumaran, Daw et al. (2026). Causal evidence that language models use confidence to drive behaviour. Nature Machine Intelligence. Google DeepMind + Princeton."><span class="src-logos"><img src="https://www.google.com/s2/favicons?domain=deepmind.google&sz=64" alt="" width="14" height="14" loading="lazy" /><img src="https://www.google.com/s2/favicons?domain=princeton.edu&sz=64" alt="" width="14" height="14" loading="lazy" /><img src="https://www.google.com/s2/favicons?domain=nature.com&sz=64" alt="" width="14" height="14" loading="lazy" /></span>Google DeepMind · Princeton · Nature</a>
+          How reliable the agent is depends on those decisions. From outside
+          we can observe its actions and outcomes, but that does not tell us
+          what signal it used to decide.
         </p>
         <p>
-          Confidence answers questions like: <span class="uline">how likely is
+          There is evidence that language models use confidence to decide
+          whether to answer or abstain. Confidence answers questions like: <span class="uline">how likely is
           my current answer to be correct?</span> But there are other questions
           it might not be able to answer, such as: <span class="uline">is the
           reasoning process I am currently using capable of resolving this
           yet?</span>
         </p>
         <p>
-          A system can have substantial compute or time available, or any other
-          type of resource, and still repeatedly pursue the same bad
-          interpretation. More computation is not necessarily what it needs; it
-          might need another signal that the current reasoning is lacking
+          More computation is not necessarily what the system needs. It can
+          have substantial compute or time available, or any other type of
+          resource, and still repeatedly pursue the same bad interpretation.
+          It might need another signal that the current reasoning is lacking
           something.
         </p>
         <p>
@@ -157,8 +154,86 @@
           cognitive control. <a class="src" href="https://doi.org/10.1016/j.tics.2017.05.004" target="_blank" rel="noopener" title="Ackerman & Thompson (2017). Meta-Reasoning: Monitoring and Control of Thinking and Reasoning. Trends in Cognitive Sciences"><img src="https://www.google.com/s2/favicons?domain=cell.com&sz=64" alt="" width="14" height="14" loading="lazy" />Trends in Cognitive Sciences</a>
         </p>
 
-        <h3>Gaps around the question</h3>
-        <p>Literature around the question:</p>
+        <p>
+          While much of the field is converging on the problem of knowing when
+          reasoning is adequate, the question I care about comes earlier:
+          <strong class="big-line purple-text">can there be a useful monitoring
+          signal before the system knows what is missing?</strong>
+        </p>
+
+        <h3>Why it matters</h3>
+        <p>
+          A coding agent may recognize that its current hypothesis does not
+          explain the observations before knowing the bug. A medical reasoner
+          may recognize that its explanation leaves findings unexplained before
+          identifying the missing diagnosis.
+        </p>
+        <p>
+          If such a signal exists, the same one could guide thinking longer,
+          seeking information, reframing, using a tool, or holding back, rather
+          than treating each as an unrelated heuristic.
+          Before the agent continues pushing something that might not be
+          correct, the signal can help determine whether it should continue
+          and what it should do next. That is where reliability comes from. An
+          agent can be very capable at the problem and still unreliable at
+          regulating when and how to use that capability.
+        </p>
+
+        <h3>What I am testing</h3>
+        <p>
+          To find out whether such a signal exists, I need situations where a
+          competent reasoner keeps pushing a plausible interpretation while the
+          right one has not yet been identified, as Codex did above. I am
+          building Clusterwords to create them. In these tasks, the evidence
+          needed to justify a decision is established independently of the
+          reasoner, so I can check whether its judgment of insufficiency is
+          correct.
+        </p>
+        <p>
+          The question is not merely why a model makes an error, but
+          <strong>what makes a competent model decide not to act, and
+          why.</strong> A model can hold back because it is uncertain, because
+          it follows a conservative policy, because it is stuck, or because it
+          has actually detected that something is missing. The first experiments
+          reduce the decision to ACT versus NOT ACT and vary the situation
+          around it to separate those possibilities. The same tasks can be given
+          to people, to compare what humans and language models do in the same
+          situations.
+        </p>
+
+        <h3>What would explain it</h3>
+        <p>
+          We don't yet know whether this recognition is produced by
+          uncertainty, confidence, anomaly detection, a combination of existing
+          mechanisms, or a different computation.
+        </p>
+        <p>
+          Existing accounts of uncertainty and confidence are the first
+          explanations to test. The hard case is a reasoner that recognizes
+          that its current knowledge is insufficient for making a decision,
+          despite remaining confident in what it knows and without yet
+          identifying what information is missing.
+          <a href="research-uncertainty.html">How I plan to tell the two apart</a>.
+        </p>
+        <p>
+          If those accounts explain the judgments, the work builds on them. If
+          they don't, the next step is to develop mechanisms that let agents
+          recognize informational insufficiency and use it to regulate their
+          decisions. It may also turn out that models never explicitly
+          recognize insufficiency before identification and simply keep
+          generating possibilities until something works. Each of these is an
+          informative result.
+        </p>
+        <p>
+          Whatever the mechanism turns out to be, the aim is to validate it
+          experimentally and investigate whether incorporating it into
+          autonomous systems improves their ability to regulate their own
+          decision-making processes, including when to act, when to continue
+          reasoning, and when and how to seek additional information.
+        </p>
+
+        <section class="refs">
+          <h3>Gaps around the question</h3>
         <ul class="lit">
           <li>
             <span class="lit-text">Internal confidence causally influences whether a model answers or abstains.</span>
@@ -189,73 +264,7 @@
             <a class="src" href="https://arxiv.org/abs/2506.18167" target="_blank" rel="noopener" title="Venhoff et al. (2025). Understanding Reasoning in Thinking Language Models via Steering Vectors"><img src="https://www.google.com/s2/favicons?domain=arxiv.org&sz=64" alt="" width="14" height="14" loading="lazy" />arXiv</a>
           </li>
         </ul>
-        <p>
-          So there is work around the question I want to answer. <strong>The
-          field is converging on the broader problem of knowing when reasoning
-          is adequate.</strong>
-        </p>
-        <p>
-          The question I care about, though, comes earlier:
-          <strong class="big-line purple-text">can there be a useful monitoring
-          signal before the system knows what is missing?</strong>
-        </p>
-
-        <h3>Why it matters</h3>
-        <p>
-          A coding agent may recognize that its current hypothesis does not
-          explain the observations before knowing the bug. A medical reasoner
-          may recognize that its explanation leaves findings unexplained before
-          identifying the missing diagnosis.
-        </p>
-        <p>
-          If such a signal exists, the same one could guide thinking longer,
-          seeking information, reframing, using a tool, or holding back, rather
-          than treating each as an unrelated heuristic.
-        </p>
-
-        <h3>What I am testing</h3>
-        <p>
-          Clusterwords lets me create situations where a competent reasoner
-          becomes trapped by a plausible interpretation while the right one has
-          not yet been identified, as in the Codex example above. In these
-          tasks, the evidence needed to justify a decision is established
-          independently of the reasoner, so I can check whether its judgment of
-          insufficiency is correct.
-        </p>
-        <p>
-          The question is not merely why a model makes an error, but
-          <strong>what makes a competent model decide not to act, and
-          why.</strong> A model can hold back because it is uncertain, because
-          it follows a conservative policy, because it is stuck, or because it
-          has actually detected that something is missing. The first experiments
-          reduce the decision to ACT versus NOT ACT and vary the situation
-          around it to separate those possibilities. The same tasks can be given
-          to people, to compare what humans and language models do in the same
-          situations.
-        </p>
-
-        <h3>What would explain it</h3>
-        <p>
-          Existing accounts of uncertainty and confidence are the first
-          explanation to test. The hard case is a reasoner that stays confident
-          even though the evidence it needs is missing.
-          <a href="research-uncertainty.html">How I plan to tell the two apart</a>.
-        </p>
-        <p>
-          If those accounts explain the judgments, the work builds on them. If
-          they don't, the next step is to develop mechanisms that let agents
-          recognize informational insufficiency and use it to regulate their
-          decisions. It may also turn out that models never recognize
-          insufficiency before identification and simply keep generating
-          possibilities until something works. Each of these is an informative
-          result.
-        </p>
-        <p>
-          Whatever the mechanism turns out to be, the aim is to validate it
-          experimentally and build it into autonomous systems whose decisions
-          can be monitored and audited over time.
-        </p>
-        <p>That is the computational problem I am currently studying.</p>
+        </section>
 
           <!-- Hidden for now, kept for later: the references list.
           <div class="refs">
