@@ -52,190 +52,196 @@
         <h2>Awareness of unawareness</h2>
         <p class="sub">In decision theory, awareness of unawareness is when an agent at least suspects that there is some possibility it is unaware of, without being able to say what it is.</p>
 
+        <h3>Thought experiment</h3>
+        <p>
+          Imagine an agent that knows everything. That is what omniscient
+          means, having knowledge of all truths. If M* is all the truths about
+          the world and M is what the agent knows, then for this agent
+        </p>
+        <p class="formula"><span style="font-style: normal">M = M*</span></p>
+        <p>
+          We start with an omniscient agent because it provides a reference
+          point: an agent with complete knowledge.
+        </p>
+        <p>
+          Now a person privately chooses a number between 1 and 10, and the
+          agent has no access to it. The agent is no longer omniscient.
+        </p>
+        <p class="formula"><span style="font-style: normal">M &#8842; M*</span></p>
+        <p>
+          This allows us to examine three conditions while keeping the missing
+          information the same.
+        </p>
         <table class="mtx">
           <thead>
-            <tr><th>Cognitive condition</th><th>Doctor's reasoning</th></tr>
+            <tr><th>Condition</th><th>What changes within the agent</th></tr>
           </thead>
           <tbody>
             <tr>
               <td class="mtx-title">Uncertainty</td>
-              <td data-label="Doctor's reasoning">I know diseases A and B exist, but I don't know which one the patient has.</td>
+              <td data-label="What changes within the agent">It knows the information exists but does not know its value.</td>
             </tr>
             <tr>
               <td class="mtx-title">Unawareness</td>
-              <td data-label="Doctor's reasoning">Disease C exists, but it is not part of what I can currently conceive of as a possibility.</td>
+              <td data-label="What changes within the agent">It has not considered the existence of that information.</td>
             </tr>
             <tr>
               <td class="mtx-title">Awareness of unawareness</td>
-              <td data-label="Doctor's reasoning">I am considering diseases A and B, but I suspect there might be another possibility that I cannot currently identify.</td>
+              <td data-label="What changes within the agent">It suspects that information exists outside its current representation.</td>
             </tr>
           </tbody>
         </table>
-
         <p>
-          In decision theory, this is known as a catch-all state. Machina
-          (2003) proposed representing unforeseen possibilities through a state
-          equivalent to "none of the above." Karni and Vier&oslash; (2017)
-          subsequently examined the limitations of this approach.
+          Under uncertainty, the agent can represent the variable X and its
+          possible values:
         </p>
-        <p>Suppose the actual world contains four possibilities.</p>
-        <figure class="figure dm-fig">
-          <svg viewBox="0 0 700 300" role="img" aria-label="The actual world, omega, contains four possibilities. A and B are in S, the identified possibilities. C and D are in S complement, the unidentified possibilities.">
-            <g font-family="Roboto, system-ui, sans-serif" fill="#1a1a1a" text-anchor="middle">
-              <text x="350" y="30" font-size="17">Actual world &Omega;</text>
-              <rect x="20" y="48" width="660" height="240" rx="18" fill="#f5f5f5" stroke="#bbb" stroke-width="1.5" />
-              <rect x="42" y="70" width="296" height="196" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6" />
-              <text x="190" y="104" font-size="17" font-weight="700">S</text>
-              <circle cx="124" cy="166" r="36" fill="#e8e8e8" stroke="#1a1a1a" stroke-width="1.5" />
-              <text x="124" y="174" font-size="22" font-weight="700">A</text>
-              <circle cx="256" cy="166" r="36" fill="#e8e8e8" stroke="#1a1a1a" stroke-width="1.5" />
-              <text x="256" y="174" font-size="22" font-weight="700">B</text>
-              <text x="190" y="246" font-size="14">Identified possibilities</text>
-              <rect x="362" y="70" width="296" height="196" rx="14" fill="#fdf3e7" stroke="#E77500" stroke-width="1.6" stroke-dasharray="7 6" />
-              <text x="510" y="104" font-size="17" font-weight="700">S<tspan dy="-6" font-size="11">c</tspan></text>
-              <circle cx="444" cy="166" r="36" fill="#fbe4cc" stroke="#E77500" stroke-width="1.5" />
-              <text x="444" y="174" font-size="22" font-weight="700">C</text>
-              <circle cx="576" cy="166" r="36" fill="#fbe4cc" stroke="#E77500" stroke-width="1.5" />
-              <text x="576" y="174" font-size="22" font-weight="700">D</text>
-              <text x="510" y="246" font-size="14">Unidentified possibilities</text>
-            </g>
-          </svg>
-        </figure>
-        <p>The agent could assign</p>
-        <p class="formula">P(A) = 0.5 &nbsp;&nbsp; P(B) = 0.3 &nbsp;&nbsp; P(S<sup>c</sup>) = 0.2</p>
+        <p class="formula"><span style="font-style: normal">X &isin; {1, 2, ..., 10}</span></p>
+        <p>Assuming all numbers are equally likely:</p>
+        <p class="formula"><span style="font-style: normal">P(X = x | M) = 0.1</span></p>
         <p>
-          The agent is uncertain about whether A, B, or something else is
-          true, while remaining unaware of the specific possibilities C and D.
-          So the agent simultaneously experiences uncertainty and awareness of
-          unawareness.
+          Under unawareness, the agent has not represented X. Under awareness
+          of unawareness, the agent suspects that something exists outside its
+          representation without necessarily knowing what that something is.
+        </p>
+        <p>What does it help us understand?</p>
+        <ul class="essay-list">
+          <li>Missing knowledge does not necessarily produce subjective uncertainty.</li>
+          <li>The same informational gap can be represented differently by a reasoner.</li>
+          <li>An agent can suspect that its knowledge is incomplete without identifying what is missing.</li>
+          <li>Awareness of unawareness and uncertainty can coexist.</li>
+        </ul>
+        <p>
+          It does not establish whether uncertainty and awareness of
+          unawareness are produced by different cognitive mechanisms. Nor does
+          it establish how humans or machines develop awareness of unawareness.
         </p>
         <p>
-          <strong>There is a difference between representing the existence of
-          unknown possibilities and representing the unknown possibilities
-          themselves.</strong>
+          This leads to our actual question: what computation allows a
+          reasoner to recognize that its knowledge is incomplete when the
+          missing information is not represented?
         </p>
 
+        <h3>Awareness of unawareness in decision-making</h3>
         <p>
-          Decision theory supplies the criterion for what counts as a rational
-          decision. The standard criterion is expected utility. In situations
-          of <strong>uncertainty</strong> one should prefer the option with the
-          greatest <strong>expected value</strong>, where value is according to
-          the agent in question.
-        </p>
-        <figure class="figure dm-fig">
-          <svg viewBox="0 0 700 500" role="img" aria-label="Beliefs, assumptions and preferences of the decision maker, as tacit and explicit knowledge, feed decision making. Decision making can be rational or irrational. Decision theory supplies the criterion for rational. A rational decision leads to a final choice: prompt action or not prompt action.">
-            <defs>
-              <marker id="dm-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#1a1a1a" stroke-width="1.3" /></marker>
-            </defs>
-            <g font-family="Roboto, system-ui, sans-serif" fill="#1a1a1a">
-              <rect x="150" y="8" width="540" height="118" rx="12" fill="#f5f5f5" stroke="#d9d9d9" />
-              <text x="420" y="30" text-anchor="middle" font-size="13">Beliefs, assumptions, preferences of decision maker</text>
-              <rect x="170" y="44" width="240" height="68" rx="8" fill="#fff" stroke="#bbb" />
-              <text x="290" y="66" text-anchor="middle" font-size="13" font-weight="700">Tacit (implicit) knowledge</text>
-              <text x="290" y="84" text-anchor="middle" font-size="10.5" fill="#555">Intuition, experience, insight that is</text>
-              <text x="290" y="98" text-anchor="middle" font-size="10.5" fill="#555">difficult to convey through verbalization</text>
-              <rect x="430" y="44" width="240" height="68" rx="8" fill="#fff" stroke="#bbb" />
-              <text x="550" y="66" text-anchor="middle" font-size="13" font-weight="700">Explicit knowledge</text>
-              <text x="550" y="84" text-anchor="middle" font-size="10.5" fill="#555">Readily articulated, codified,</text>
-              <text x="550" y="98" text-anchor="middle" font-size="10.5" fill="#555">stored and accessed</text>
-
-              <line x1="330" y1="112" x2="405" y2="166" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
-              <line x1="510" y1="112" x2="435" y2="166" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
-
-              <rect x="320" y="170" width="200" height="56" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray="5 4" />
-              <text x="420" y="204" text-anchor="middle" font-size="17" font-weight="700">Decision making</text>
-
-              <line x1="385" y1="226" x2="350" y2="268" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
-              <line x1="455" y1="226" x2="490" y2="268" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
-
-              <rect x="270" y="272" width="140" height="46" rx="23" fill="#1a1a1a" />
-              <text x="340" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Rational</text>
-              <rect x="430" y="272" width="140" height="46" rx="23" fill="#fff" stroke="#bbb" />
-              <text x="500" y="300" text-anchor="middle" font-size="14" fill="#777">Irrational</text>
-
-              <rect x="8" y="232" width="200" height="126" rx="12" fill="#f5f5f5" stroke="#d9d9d9" />
-              <text x="22" y="254" font-size="13" font-weight="700">Decision theory</text>
-              <text x="22" y="274" font-size="10.5" fill="#555">Relative to some criterion or theory:</text>
-              <text x="22" y="289" font-size="10.5" fill="#555">expected utility, achievement of a</text>
-              <text x="22" y="304" font-size="10.5" fill="#555">goal, calibration, other...</text>
-              <text x="22" y="324" font-size="10.5" font-weight="700">Decision theory helps supply</text>
-              <text x="22" y="339" font-size="10.5" font-weight="700">the criterion</text>
-              <line x1="208" y1="295" x2="266" y2="295" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
-
-              <line x1="330" y1="318" x2="310" y2="358" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
-              <rect x="240" y="362" width="130" height="42" rx="21" fill="#fff" stroke="#1a1a1a" />
-              <text x="305" y="388" text-anchor="middle" font-size="13" font-weight="700">Final choice</text>
-
-              <line x1="280" y1="404" x2="235" y2="444" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
-              <line x1="330" y1="404" x2="375" y2="444" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#dm-a)" />
-              <rect x="150" y="448" width="130" height="40" rx="8" fill="#fff" stroke="#bbb" />
-              <text x="215" y="473" text-anchor="middle" font-size="12.5">Prompt action</text>
-              <rect x="330" y="448" width="150" height="40" rx="8" fill="#fff" stroke="#bbb" />
-              <text x="405" y="473" text-anchor="middle" font-size="12.5">Not prompt action</text>
-            </g>
-          </svg>
-        </figure>
-        <p>
-          Expected utility takes the possible states of the world and the
-          possible outcomes as given. The agent is uncertain about which state
-          is true, but it knows what the states are.
+          Decision theory provides normative criteria for evaluating decisions.
+          One of the standard criteria is expected utility: under the
+          assumptions of the theory, an agent should prefer the option with the
+          greatest expected utility.
         </p>
         <p>
-          Bounded reasoners do not consider every possible hypothesis,
-          representation, or solution when reasoning. So a state or an outcome
-          that matters can be absent from what the agent is considering. This
-          is <strong>unawareness</strong>.
+          Standard fixed-state-space expected utility models take the possible
+          states and consequences as given. Beliefs about those states and
+          preferences regarding their consequences allow the agent to evaluate
+          its available actions.
         </p>
         <p>
-          An agent that does not suspect anything is missing cannot use that
-          in its reasoning about what to do. An agent that at least suspects
-          there is something it is unaware of can. This second case is
-          <strong>awareness of unawareness</strong>.
+          Bounded reasoners, however, do not consider every possible
+          hypothesis, representation, or solution when reasoning. A possibility
+          that matters for a decision can be absent from what the agent is
+          considering.
+        </p>
+        <table class="mtx">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Believes the set is complete</th>
+              <th>Suspects the set is incomplete</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>No relevant possibilities are missing</th>
+              <td data-label="Believes the set is complete">Correct assessment of completeness</td>
+              <td data-label="Suspects the set is incomplete">False suspicion of incompleteness</td>
+            </tr>
+            <tr>
+              <th>Relevant possibilities are missing</th>
+              <td data-label="Believes the set is complete">Unaware of unawareness</td>
+              <td data-label="Suspects the set is incomplete">Awareness of unawareness</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          The bottom-right condition is particularly interesting to me. How
+          does a reasoner recognize that an important possibility may be
+          missing without already possessing that possibility?
+        </p>
+
+        <h3>Information acquisition</h3>
+        <p>
+          Decision theory already treats acquiring additional information as a
+          choice. Seeking evidence can be preferable to acting on existing
+          evidence when its expected utility, accounting for the costs of
+          acquiring it, is greater. See Steele and Stef&aacute;nsson,
+          <a href="https://plato.stanford.edu/entries/decision-theory/" target="_blank" rel="noopener">Decision Theory</a>.
         </p>
         <p>
-          Decision theory already treats getting more information as a choice
-          like any other.
-        </p>
-        <blockquote class="quote">
-          "The idea is that seeking more evidence is an action that is
-          choice-worthy just in case the expected utility of seeking further
-          evidence before making one's decision is greater than the expected
-          utility of making the decision on the basis of existing evidence."
-          <cite>Steele and Stef&aacute;nsson, <a href="https://plato.stanford.edu/entries/decision-theory/">Decision Theory</a>, Stanford Encyclopedia of Philosophy</cite>
-        </blockquote>
-        <p class="formula">
-          b<sub>t</sub>
-          <span class="rel"><span class="rel-label">action</span><span>&#10230;</span></span>
-          <span style="font-style: normal">new evidence</span>
-          <span class="rel"><span class="rel-label">update</span><span>&#10230;</span></span>
-          b<sub>t+1</sub>
+          Awareness of unawareness may give the agent a reason to investigate,
+          even when it cannot identify exactly what it is looking for.
         </p>
         <p>
-          With awareness of unawareness the agent has a reason to seek more
-          evidence, but it cannot say what evidence it is looking for. This is
-          where my question about
-          <a href="research-recognition.html">recognition before identification</a>
+          However, the relevance of its unawareness depends on the decision it
+          needs to make. An agent does not need complete knowledge of the world
+          to make every decision.
+        </p>
+        <p>This introduces a distinction between two assessments:</p>
+        <ul class="essay-list">
+          <li>Is my knowledge complete?</li>
+          <li>Is my knowledge sufficient for making this decision?</li>
+        </ul>
+        <p>
+          An agent can recognize that its knowledge is incomplete while
+          considering it sufficient for a particular decision.
+        </p>
+        <p>
+          This is where my interest in
+          <a href="research-recognition.html">recognition of insufficiency</a>
           comes from.
         </p>
+
+        <h3>Awareness growth</h3>
         <p>
-          When the missing possibility does arrive, the agent has to revise
-          its beliefs. Reverse Bayesianism (Karni and Vier&oslash;) is a rule
-          for that moment. Merely becoming aware of the new possibility should
-          not by itself alter the relative odds between the previously
-          recognized possibilities. The rule is debated, and it is a rule for
-          after the possibility arrives.
+          When an agent becomes aware of a previously unidentified possibility,
+          it may need to expand its representation of the world and revise its
+          beliefs.
+        </p>
+        <p>
+          <a href="https://www.aeaweb.org/articles?id=10.1257%2Faer.103.7.2790" target="_blank" rel="noopener">Reverse Bayesianism (Karni and Vier&oslash;, 2013)</a>
+          provides a normative account of belief revision under growing
+          awareness. The relative likelihoods of previously represented events
+          are preserved under the conditions of the model.
+        </p>
+        <p>
+          This is a debated account of what should happen as awareness
+          expands. My interest is also in what happens before that expansion.
         </p>
 
-        <h3>Where we currently are</h3>
+        <h3>Where I currently am</h3>
         <p>
-          I still don't know if awareness of unawareness is a state or a
-          combination of states, or a metric. What I do think is that this
-          event is something that can be used for comparison between different
-          "rational" or "normative" agents for decision making understanding.
-          This is because it is a term used in decision theory philosophy. So
-          what we can do is an approach on defining awareness of unawareness
-          and then see if some terms are superclass, siblings or subclass.
+          Decision theory provides mathematical frameworks for reasoning under
+          awareness of unawareness. What I want to understand is the cognitive
+          computation through which a reasoner becomes aware of its unawareness
+          and how that recognition affects its decision-making.
         </p>
+        <p>Some questions that have emerged:</p>
+        <ul class="essay-list">
+          <li>Does awareness of unawareness require an underlying computational model of uncertainty?</li>
+          <li>Can a reasoner recognize the limitations of its representation before formulating the hypotheses over which uncertainty would be computed?</li>
+          <li>How does a reasoner determine whether its unawareness matters for a particular decision?</li>
+        </ul>
+        <p>
+          I am interested in using awareness of unawareness as a common
+          theoretical starting point for studying and comparing human and
+          machine reasoning, without assuming that both implement it through
+          the same cognitive mechanisms.
+        </p>
+        <!-- link to the Uncertainty page hidden for now
+        <p>
+          The distinction between completeness and sufficiency leads to my
+          investigation of
+          <a href="research-uncertainty.html">uncertainty vs. recognition of insufficiency</a>.
+        </p>
+        -->
       </article>
 
       <footer>

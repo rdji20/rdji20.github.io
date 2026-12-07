@@ -179,9 +179,62 @@
           regulating when and how to use that capability.
         </p>
 
+        <h3>What would explain it</h3>
+        <p>
+          I don't yet know whether recognition of insufficiency is produced by
+          uncertainty, confidence, anomaly detection, a combination of existing
+          mechanisms, or a different computation.
+        </p>
+        <p>
+          <strong>Uncertainty and confidence.</strong> Existing computational
+          accounts of uncertainty and confidence are among the first
+          explanations to test. The particularly interesting case is a reasoner
+          that recognizes that its current knowledge is insufficient for making
+          a decision, despite remaining confident in what it knows and without
+          yet identifying what information is missing. Can existing models of
+          uncertainty explain this recognition?
+        </p>
+        <p>
+          <strong>Anomaly detection.</strong> When a reasoner encounters
+          something that does not fit its current understanding, it could
+          arrive at different conclusions:
+        </p>
+        <ul class="essay-list">
+          <li>The observation is incorrect.</li>
+          <li>Its reasoning contains an error.</li>
+          <li>Its knowledge or representation is incomplete.</li>
+        </ul>
+        <p>
+          Detecting an anomaly does not necessarily imply recognizing
+          informational insufficiency. However, anomaly detection could be one
+          mechanism through which this recognition emerges. I want to
+          investigate under what conditions this happens and whether
+          uncertainty participates in that process.
+        </p>
+        <p>
+          These explanations are not mutually exclusive. Recognition of
+          insufficiency could be the result of several existing cognitive
+          mechanisms rather than a distinct mechanism itself.
+        </p>
+        <p>
+          If existing accounts explain the phenomenon, the work builds on them.
+          If they do not, the next step is to investigate what additional
+          computations are necessary. It may also turn out that some reasoners
+          do not explicitly recognize insufficiency before identification and
+          instead continue generating possibilities until they find a workable
+          solution. Each of these is an informative result.
+        </p>
+        <p>
+          Whatever the mechanism turns out to be, the aim is to validate it
+          experimentally and investigate its contribution to the reliability of
+          autonomous, self-controlled decision-making systems, including when
+          to act, when to continue reasoning, and when and how to seek
+          additional information.
+        </p>
+
         <h3>What I am testing</h3>
         <p>
-          To find out whether such a signal exists, I need situations where a
+          To test these explanations, I need situations where a
           competent reasoner keeps pushing a plausible interpretation while the
           right one has not yet been identified, as Codex did above. I am
           building Clusterwords to create them. In these tasks, the evidence
@@ -199,37 +252,6 @@
           around it to separate those possibilities. The same tasks can be given
           to people, to compare what humans and language models do in the same
           situations.
-        </p>
-
-        <h3>What would explain it</h3>
-        <p>
-          We don't yet know whether this recognition is produced by
-          uncertainty, confidence, anomaly detection, a combination of existing
-          mechanisms, or a different computation.
-        </p>
-        <p>
-          Existing accounts of uncertainty and confidence are the first
-          explanations to test. The hard case is a reasoner that recognizes
-          that its current knowledge is insufficient for making a decision,
-          despite remaining confident in what it knows and without yet
-          identifying what information is missing.
-          <a href="research-uncertainty.html">How I plan to tell the two apart</a>.
-        </p>
-        <p>
-          If those accounts explain the judgments, the work builds on them. If
-          they don't, the next step is to develop mechanisms that let agents
-          recognize informational insufficiency and use it to regulate their
-          decisions. It may also turn out that models never explicitly
-          recognize insufficiency before identification and simply keep
-          generating possibilities until something works. Each of these is an
-          informative result.
-        </p>
-        <p>
-          Whatever the mechanism turns out to be, the aim is to validate it
-          experimentally and investigate whether incorporating it into
-          autonomous systems improves their ability to regulate their own
-          decision-making processes, including when to act, when to continue
-          reasoning, and when and how to seek additional information.
         </p>
 
         <section class="refs">
