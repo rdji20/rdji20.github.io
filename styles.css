@@ -1779,3 +1779,6 @@ body.exp-dark .tab.active { border-bottom-color: var(--orange); }
 body.exp-dark .back, body.exp-dark footer, body.exp-dark footer a { color: #9a9a9a; }
 body.exp-dark .back:hover { color: #fff; }
 body.exp-dark .exp-kicker { color: #8a8a8a; }
+
+/* Home: the open questions under the research statement */
+.questions { font-style: italic; }
