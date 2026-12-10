@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="exp-dark-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expecting the user's next message — Roberto Infante</title>
+    <meta
+      name="description"
+      content="Roberto Infante: an experiment on teaching language models to expect the user's next message."
+    />
+    <link rel="icon" href="data:," />
+    <meta name="color-scheme" content="dark" />
+    <style>html{background:#101010}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="essay-page exp-dark">
+    <div class="wrap">
+      <!-- Intro: text left, photo right -->
+      <header class="masthead">
+        <div class="masthead-text">
+          <h1>Roberto Infante</h1>
+          <p class="role">
+            Cognitive computing &middot; decision-making in humans and machines &middot; humans as information systems
+          </p>
+          <p class="contact">
+            <a href="mailto:rdji@uw.edu">rdji@uw.edu</a> · <a href="https://docs.google.com/document/d/14ZUA7clhQm-UvDToK0B_F-zHUPts_UuFKo95fY5Ca1g/edit?tab=t.0" target="_blank" rel="noopener">CV</a> · <a href="https://github.com/rdji20">GitHub</a> ·
+            <a href="https://linkedin.com/in/rjil20">LinkedIn</a> ·
+            <a href="https://x.com/robinfa10">Twitter</a>
+          </p>
+        </div>
+        <img
+          class="avatar"
+          src="assets/roberto.jpg"
+          alt="Roberto Infante"
+          width="130"
+          height="130"
+        />
+      </header>
+
+      <!-- Tabs -->
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="index.html">Home</a>
+        <a class="tab active" href="my-phd.html" aria-current="page">Research Interests</a>
+        <a class="tab" href="why-phd.html">Why a PhD?</a>
+        <a class="tab" href="outside-the-lab.html">Outside the lab</a>
+      </nav>
+
+      <!-- My PhD -->
+      <article class="essay exp-page">
+        <p class="page-meta"><a class="back" href="my-phd.html">&larr; Research Interests</a></p>
+        <p class="exp-kicker">experiment &middot; December 2026</p>
+        <h2>Expecting the user's next message</h2>
+        <p>
+          Can a language model automatically generate an expectation of what
+          the user will say next? And what can we learn from comparing that
+          expectation with what the user actually says?
+        </p>
+        <p>
+          By using selective token embedding fine-tuning, with only two token
+          representations, we taught Llama 1B and Llama 8B to anticipate the
+          user's message without explicitly asking them to do so in the system
+          prompt.
+        </p>
+        <p>
+          The idea of using selective token embedding fine-tuning came from
+          <a href="https://arxiv.org/abs/2502.14791" target="_blank" rel="noopener">Minnow</a>,
+          where Wang, Jiang, Linzen and Lake fine-tuned the representations of
+          two special tokens while keeping the rest of the model frozen to
+          improve its ability to learn new words from a few examples in
+          context. I wanted to explore whether a similar approach could be used
+          to introduce a new conversational behavior.
+        </p>
+        <p>
+          We demonstrated that training only two token representations can
+          introduce autonomous user-response generation and improve how the
+          model anticipates actual user responses probabilistically.
+        </p>
+        <p>
+          Inspired by
+          <a href="https://www.nature.com/articles/s42256-026-01293-x" target="_blank" rel="noopener">Daw's work</a>
+          on how language models use confidence derived from token
+          probabilities to decide whether to answer or abstain, I believe
+          similar methods could be used to detect anomalies in incoming
+          information.
+        </p>
+        <p>
+          Although this is a preliminary approach using relatively small
+          language models, I believe it could be extended to autonomous systems
+          that generate expectations about the outcomes of their actions and
+          subsequently measure how surprising the observed outcomes are. These
+          discrepancies could potentially serve as a feedback signal for
+          calibration.
+        </p>
+      </article>
+
+      <footer>
+        <p>
+          Monterrey, Nuevo León, Mexico &middot;
+          <a href="mailto:rdji@uw.edu">rdji@uw.edu</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
