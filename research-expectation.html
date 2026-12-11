@@ -52,6 +52,7 @@
       <article class="essay exp-page">
         <p class="page-meta"><a class="back" href="my-phd.html">&larr; Research Interests</a></p>
         <p class="exp-kicker">experiment &middot; December 2026 &middot; <a href="https://github.com/rdji20/synthetic-user-llm" target="_blank" rel="noopener">code on GitHub</a></p>
+        <p class="exp-kicker exp-kicker-2">&#129303; weights on Hugging Face: <a href="https://huggingface.co/rdji20/Llama-3.2-1B-Expectation" target="_blank" rel="noopener">1B</a> &middot; <a href="https://huggingface.co/rdji20/Llama-3-8B-Expectation" target="_blank" rel="noopener">8B</a></p>
         <h2>Teaching language models to generate expectations</h2>
         <p><strong>Can a language model automatically generate an expectation of what the user will say next? And what can we learn from comparing that expectation with what the user actually says?</strong></p>
         <p>By using selective token embedding fine-tuning, with only two special tokens, we taught Llama 1B and Llama 8B to anticipate the user's message without explicitly asking them to do so in the system prompt.</p>
@@ -142,6 +143,20 @@
         </table></div>
         <p>Interestingly, simply copying the previous user message produced an F1 score of 0.363.</p>
         <p>Of course, one limitation here is that we are only comparing words. Two messages could mean exactly the same thing while using completely different words, or mean completely different things while sharing most of their words.</p>
+        <h4>Measuring meaning and intention</h4>
+        <p>To go beyond word overlap, we evaluated the predictions we already had in three more ways: BERTScore, a language model as judge, and a human evaluation, both rating from 0 to 3 how well the prediction anticipates the user's intention.</p>
+        <div class="exp-table"><table>
+          <thead><tr><th>Measurement</th><th class="num">Original 8B</th><th class="num">Trained 8B</th><th class="num">Copying the previous message</th></tr></thead>
+          <tbody>
+            <tr><td>Word F1</td><td class="num">0.162</td><td class="num">0.323</td><td class="num">0.363</td></tr>
+            <tr><td>BERTScore</td><td class="num">0.012</td><td class="num">0.242</td><td class="num">0.288</td></tr>
+            <tr><td>LLM judge (0–3)</td><td class="num">0.98</td><td class="num">1.64</td><td class="num">1.53</td></tr>
+            <tr><td>Human rating (0–3)</td><td class="num">1.04</td><td class="num">1.52</td><td class="num">1.76</td></tr>
+          </tbody>
+        </table></div>
+        <p>All four measurements show that the trained model anticipates the user better than the original model continuing after its native user header.</p>
+        <p>Copying the previous message is still difficult to beat. The trained 8B is slightly better than copying according to the LLM judge and slightly worse according to the human evaluation, and neither difference is conclusive. However, both evaluations favor the trained 8B in follow-up questions, new topics, and short replies, where the user moves the conversation forward instead of repeating what they already said.</p>
+        <p>Something interesting we found is that BERTScore had limitations similar to word overlap. For the actual response "How does LoRA work internally?", it gave 0.49 to "Can you explain the mechanics behind LoRA?" and 0.59 to "What is LoRA?", even though the first better captures the user's intention.</p>
         <h4>Surprise</h4>
         <p>In surprise, we measure how unlikely the model considered the actual user response under its probability distribution.</p>
         <p>We receive the actual user response and place it into the synthetic tags. We then use the Llama tokenizer to convert the sequence, including the original conversation, into token IDs.</p>
@@ -256,7 +271,7 @@
         <h3>Limitations and things I would like to explore</h3>
         <p><strong>The quality of our predictions.</strong></p>
         <p>Although we taught the models to automatically generate expectations, many of the generated predictions were just repetitions of previous messages.</p>
-        <p>Something interesting to explore would be how we could optimize these token representations differently and whether we could measure discrepancies based on meaning rather than just word overlap.</p>
+        <p>Something interesting to explore would be how we could optimize these token representations differently.</p>
         <p><strong>Learning a behavior versus prompting.</strong></p>
         <p>One of the reasons I wanted to explore fine-tuning instead of prompting is that a prompt could eventually be removed from the context or become less effective as the conversation grows.</p>
         <p>However, we have not actually explored whether our learned behavior is more reliable than prompting throughout long conversations.</p>
@@ -265,9 +280,13 @@
         <p>Currently, many models are used to execute commands that can produce very large responses. What I find interesting here is how much of the expectation needs to represent the process and how much needs to represent the response.</p>
         <p>For example, if a model executes a command to obtain a value, maybe its expectation could simply be represented as [value]. How it obtains that value is another thing, but for the purpose of evaluating the observation, we could potentially use an abstraction of the problem.</p>
         <p>We might not always need to predict an exact outcome. Sometimes it could be enough to anticipate the type or structure of information we expect to receive.</p>
+        <p>Something interesting we found when evaluating the meaning and intention behind the generated predictions was that even BERTScore had limitations similar to word overlap. Through our human evaluation, we also found that in some coding conversations, the prediction and the actual response had the same intention even though they contained completely different pieces of code.</p>
+        <p>This makes me wonder how much of the actual message we need to predict. Instead of trying to anticipate an exact piece of code or error message, we could generate expectations at different levels of abstraction, such as anticipating that the user will submit code for checking, report a syntax error, or ask for an explanation. Maybe the exact observation is surprising, but the intention or type of information we received is not.</p>
         <p><strong>Surprise is not the same as uncertainty.</strong></p>
         <p>Surprise measures how unexpected a particular observed token is. Entropy measures how much uncertainty exists in the probability distribution before observing the token.</p>
         <p>Temperature influences the probability distribution used during generation, whereas surprise measures how unexpected an actual observation was under a particular distribution. In our experiments, we evaluate surprise at temperature 1.</p>
+        <p><strong>Our evaluation of meaning and intention.</strong></p>
+        <p>We evaluated only 140 balanced examples, used one human rater and one LLM judge, and compared different input formats.</p>
         <p><strong>Our controlled scenarios.</strong></p>
         <p>We only designed 24 scenarios ourselves. The way we phrased the different responses could influence how surprising they were to the models.</p>
         <p>The WildChat experiments also do not have labels indicating whether the assistant actually misunderstood the user.</p>

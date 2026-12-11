@@ -1798,3 +1798,6 @@ body.exp-dark .exp-kicker { color: #8a8a8a; }
 .exp-table th { color: #9a9a9a; font-weight: 500; border-bottom-color: #4a4a4a; }
 .exp-table .num { text-align: right; white-space: nowrap; }
 .exp-dialog { margin: 1.4rem 0; padding: 1rem 1.2rem .1rem; background: #181818; border: 1px solid #2e2e2e; font-size: .95rem; }
+
+.exp-kicker.exp-kicker-2 { margin-top: .15rem; }
+.exp-kicker.exp-kicker-2::before { content: "// "; }
