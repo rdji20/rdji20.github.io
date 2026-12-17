@@ -63,7 +63,18 @@
         solution using GPT-3 for query expansion to build content-based user profiles. This work
         introduced me to how recommendation systems can reduce analysis paralysis by limiting
         information overload, however human irrationality and limitations in statistical reasoning can
-        still prevent us from making statistically optimal choices. This shifted my attention toward
+        still prevent us from making statistically optimal choices.
+        Researching behavioral economics with MIT's Michael Schrage showed me that this is
+        not only a lack of information. People do not weigh outcomes like the expected utility
+        maximizers of decision theory, so recommending better options does not guarantee better
+        choices.
+        Later, in my self-directed research project, my first agent had a language model
+        generate hypotheses for an objective, scored them with Bayes factors and explored them with an
+        epsilon-greedy policy, but defining what to explore before deciding used many tokens even for
+        easy decisions. In the second version, I gave the agent a utility function and had it choose the
+        action with the highest expected utility under its posterior beliefs, exploring only when
+        necessary, which raised the problem I study now: how does a system know that exploration is
+        necessary before it explores? This shifted my attention toward
         engineering artificial systems capable of performing that statistical reasoning, introducing me
         to prescriptive analytics.
       </p>
